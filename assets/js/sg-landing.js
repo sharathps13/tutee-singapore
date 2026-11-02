@@ -219,7 +219,7 @@ window.__ORIGINS={"IN": {"name": "India", "dial": "+91"}, "MAA": {"name": "Chenn
   function validateAll(){var first=null;Object.keys(RULES).forEach(function(f){touched[f]=true;if(check(f)&&!first)first=f;});return first;}
 
   /* campaign tags from the landing URL, kept for the visit */
-  var UTM_KEYS=['utm_source','utm_medium','utm_campaign','utm_content'],UTM={};
+  var UTM_KEYS=['utm_source','utm_medium','utm_campaign','utm_content','gclid'],UTM={};
   try{var qs=new URLSearchParams(location.search),st=JSON.parse(sessionStorage.getItem('tcUtm')||'{}');
     UTM_KEYS.forEach(function(k){if(qs.get(k))st[k]=qs.get(k).slice(0,100);});sessionStorage.setItem('tcUtm',JSON.stringify(st));UTM=st;}catch(e){}
 
