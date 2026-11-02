@@ -1,6 +1,6 @@
 
 (function(){
-  var D=JSON.parse(document.getElementById('data').textContent),doc=document.documentElement,HOME='index.html';
+  var D=JSON.parse(document.getElementById('data').textContent),doc=document.documentElement,HOME='/';
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   var LABEL={'Autonomous University':'Public university','Polytechnic':'Polytechnic','ITE':'ITE','Offshore Campus':'Offshore campus','Arts Institution':'Arts institution','Higher Education':'Private (degree)','Vocational':'Private (diploma)'};
   var INFO={
@@ -33,7 +33,7 @@ var HEART='<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><p
     return '<article class="feat rv clk'+(i?' flip':'')+'" data-k="'+u.k+'"><div class="side"><div><small>In Singapore</small><div class="rank" aria-label="Rank '+u.sg+'">'+u.sg+'<sup>'+(u.sg===1?'st':'nd')+'</sup></div></div>'+
       '<div class="medal"><i>#'+esc(u.qs)+'</i><span><b>In the world</b>QS World University Rankings 2027</span></div></div>'+
       '<div class="body"><span class="tagline">'+esc(f[1])+'</span><h3>'+esc(u.n)+' <span style="color:var(--soft);font-size:.6em">('+f[0]+')</span></h3><p>'+esc(f[2])+'</p>'+
-      '<dl class="facts"><div><dt>Type</dt><dd>'+LABEL[u.t]+'</dd></div><div><dt>Campus</dt><dd>'+esc(u.l)+'</dd></div><div><dt>Student\'s Pass</dt><dd>'+esc(u.b)+'</dd></div><div><dt>Tuition Grant</dt><dd>Eligible</dd></div></dl>'+chips(u.p)+
+      '<dl class="facts"><div><dt>Type</dt><dd>'+LABEL[u.t]+'</dd></div><div><dt>Campus</dt><dd>'+esc(u.l)+'</dd></div><div><dt>Student\'s Pass</dt><dd>'+esc(u.b)+'</dd></div><div><dt>Tuition Grant</dt><dd>Selected undergraduate courses</dd></div></dl>'+chips(u.p)+
       '<div class="acts"><button type="button" class="btn pri" data-k="'+u.k+'">Quick facts about '+f[0]+'</button><button type="button" class="btn sl-btn" data-n="'+esc(u.n)+'" data-s="'+esc(f[0])+'" aria-pressed="false">'+HEART+'<span class="a">Add to shortlist</span><span class="r">Shortlisted</span></button></div></div></article>';}).join('');
 
   /* #3 to #8 */
@@ -70,11 +70,11 @@ var HEART='<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><p
   var FOUNDED={'National University of Singapore':'1905','Nanyang Technological University':'1991 (roots in 1955)','Singapore Management University':'2000','Singapore University of Technology and Design':'2009','Singapore University of Social Sciences':'2017 as a university','Singapore Institute of Technology':'2009','LASALLE College of the Arts':'1984','Nanyang Academy of Fine Arts':'1938'};
   var COL={'Autonomous University':'#B1202D','Polytechnic':'#14707C','ITE':'#2E7D5B','Offshore Campus':'#9A6410','Arts Institution':'#8E1823','Higher Education':'#2F5F6B','Vocational':'#4E6267'};
   var TYPE={
-    'Autonomous University':['One of Singapore\'s six publicly funded autonomous universities.','Bachelor\'s, master\'s and PhD','Available for eligible courses','In return, a three-year work bond in Singapore','Allowed','Up to 16 hours a week in term, MOM-approved institution'],
-    'Polytechnic':['One of Singapore\'s five publicly funded polytechnics, teaching practice-based diplomas that lead to work or on to a local university.','Diplomas, usually three years','Available for eligible courses','In return, a three-year work bond in Singapore','Allowed','Up to 16 hours a week in term, MOM-approved institution'],
+    'Autonomous University':['One of Singapore\'s six publicly funded autonomous universities.','Bachelor\'s, master\'s and PhD','Selected full-time undergraduate courses','Most Master\'s and MBA courses don\'t qualify; a three-year work bond in return','Allowed','Up to 16 hours a week in term, MOM-approved institution'],
+    'Polytechnic':['One of Singapore\'s five publicly funded polytechnics, teaching practice-based diplomas that lead to work or on to a local university.','Diplomas, usually three years','Selected full-time diploma courses','In return, a three-year work bond in Singapore','Allowed','Up to 16 hours a week in term, MOM-approved institution'],
     'ITE':['The Institute of Technical Education, Singapore\'s public provider of hands-on technical and vocational education, across three college campuses.','Nitec and Higher Nitec certificates, and technical diplomas','Ask your advisor','Depends on the course','Ask your advisor','We confirm the current rules for your course'],
     'Offshore Campus':['The Singapore campus of an overseas institution. You study here and graduate with the home institution\'s qualification.','The home institution\'s degrees and postgraduate programmes','Not available','The MOE grant covers local public institutions only','Depends on the institution','We confirm the current rules for your course'],
-    'Arts Institution':['A specialist arts institution, part of the University of the Arts Singapore.','Diplomas and degrees','Available for many courses','In return, a three-year work bond in Singapore','Ask your advisor','We confirm the current rules for your course'],
+    'Arts Institution':['A specialist arts institution, part of the University of the Arts Singapore.','Diplomas and degrees','Selected full-time diploma and degree courses','In return, a three-year work bond in Singapore','Ask your advisor','We confirm the current rules for your course'],
     'Higher Education':['An EduTrust-certified private institution. Many of its degrees are awarded by overseas partner universities, often from the UK or Australia.','Diplomas, plus degrees with overseas partner universities','Not available','The MOE grant covers public institutions only','Usually not allowed','Most private institutions are not on MOM\'s approved list'],
     'Vocational':['An EduTrust-certified private school focused on certificates and diplomas for a specific career or skill.','Certificates and diplomas','Not available','The MOE grant covers public institutions only','Usually not allowed','Most private institutions are not on MOM\'s approved list']};
   var BASIS={'ICA-listed IHL':'Listed by ICA as an institution of higher learning that can host Student\'s Pass holders.',
@@ -199,6 +199,8 @@ var HEART='<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><p
   document.addEventListener('click',function(e){var h=e.target.closest('.sl-heart,.sl-btn');if(!h)return;e.preventDefault();e.stopPropagation();
     var on=SL.toggle(h.dataset.n,h.dataset.s);if(on===null){toast.textContent='Your shortlist holds up to 12. Remove one to add another.';}
     else{h.classList.remove('pop');void h.offsetWidth;h.classList.add('pop');
+      /* analytics (assets/js/analytics.js): shortlist_add with the new count, no personal data */
+      if(on&&window.tcTrack)try{window.tcTrack('shortlist_add',{count:SL.get().length,placement:'institutions'});}catch(err){}
       /* the floating button announces adds and removals; the toast only speaks once that button has gone (list emptied) */
       if(!fab.hidden)return;toast.textContent=(on?'Added ':'Removed ')+(h.dataset.s||h.dataset.n)+(on?' to':' from')+' your shortlist';}
     toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on');},2600);},true);

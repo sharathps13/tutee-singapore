@@ -34,9 +34,11 @@
     if(sel.id==='f-slot'){if(!v)return {icon:I.clock,main:t,sub:'Choose when we call you'};var m=t.match(/^(.*?)\s*\((.*)\)$/)||[t,t,''];
       return {icon:/Morning/.test(t)?I.sunrise:/Afternoon/.test(t)?I.sun:/Evening/.test(t)?I.sunset:/Any/.test(t)?I.clock:I.cal,main:m[1],sub:m[2]||(/Any/.test(t)?'Whenever suits us both':'Saturday or Sunday'),short:m[1]};}
     /* the box beside "Call time" is half the form wide, so the longest names show shortened there (in full in the list) */
-    if(sel.id==='f-state'){return {icon:I.pin,main:t,sub:!v?'Where you live now':g==='Union territories'?'Union territory':g==='States'?'State':'',
+    if(sel.id==='f-state'){return {icon:I.pin,main:t,sub:!v?'Where you live now':g==='India'?(o.hasAttribute('data-ut')?'Union territory, India':'State, India'):g==='United Arab Emirates'?'Emirate, UAE':'Outside India and the UAE',
       short:{'Andaman and Nicobar Islands':'Andaman & Nicobar','Dadra and Nagar Haveli and Daman and Diu':'Dadra, Daman & Diu','Jammu and Kashmir':'Jammu & Kashmir'}[t]||t};}
     if(sel.id==='f-intake'){return {icon:/Next/.test(v)?I.sunrise:/12/.test(v)?I.cal:I.clock,main:t,sub:/Next/.test(v)?'The next August or private intake':/12/.test(v)?'Some time in the next year':'Just looking for now'};}
+    if(sel.id==='f-english'){if(!v)return {icon:I.help,main:t,sub:'IELTS, PTE, TOEFL or Duolingo'};
+      return {icon:/score/.test(v)?I.book:/booked/.test(v)?I.cal:I.clock,main:t,sub:/score/.test(v)?'Tell your advisor the score on the call':/booked/.test(v)?'You have a test date':'We can help you choose a test',short:v};}
     return {main:t};}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function lead(L){if(L.flag)return '<span class="dd-f"><img src="'+FLAGS+L.flag+'.svg" alt="" width="28" height="21" loading="lazy" decoding="async"></span>';return L.icon?'<span class="dd-i">'+L.icon+'</span>':L.badge?'<span class="dd-b">'+esc(L.badge)+'</span>':'';}
@@ -85,7 +87,10 @@
       if(up){list.style.top='';list.style.bottom=(vh-r.top+6)+'px';list.style.maxHeight=Math.min(h,above)+'px';}
       else{list.style.bottom='';list.style.top=(r.bottom+6)+'px';list.style.maxHeight=Math.min(h,Math.max(140,below))+'px';}list.scrollTop=keep;}
     function show(){if(open&&open!==api)open.close(false);open=api;refresh();list.hidden=false;place();btn.setAttribute('aria-expanded','true');wrap.classList.add('dd-open');
-      mark(Math.max(0,sel.selectedIndex));requestAnimationFrame(function(){list.classList.add('on');});list.focus({preventScroll:true});}
+      /* nothing chosen yet and the page names a group to start on (data-dd-start, e.g. the UAE for a +971 number): open with that group at the top */
+      var st=!sel.value&&sel.getAttribute('data-dd-start'),gh=st&&[].filter.call(list.querySelectorAll('.dd-g'),function(h){return h.textContent===st;})[0],go=gh&&gh.nextElementSibling;
+      if(go&&items.indexOf(go)>-1){mark(items.indexOf(go));list.scrollTop=gh.offsetTop;}else mark(Math.max(0,sel.selectedIndex));
+      requestAnimationFrame(function(){list.classList.add('on');});list.focus({preventScroll:true});}
     function close(focus){if(open===api)open=null;list.classList.remove('on');btn.setAttribute('aria-expanded','false');wrap.classList.remove('dd-open');
       setTimeout(function(){if(open!==api)list.hidden=true;},reduce?0:160);if(focus!==false)btn.focus({preventScroll:true});}
     function choose(i){var o=sel.options[i];if(!o)return;if(sel.selectedIndex!==i){protoIdx.set.call(sel,i);refresh();

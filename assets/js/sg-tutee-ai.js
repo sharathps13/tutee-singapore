@@ -33,7 +33,7 @@
     {id:'thanks',k:['thanks','thank','thx','great','helpful','awesome','cool','ok','okay'],a:[
       'You\'re welcome! Anything else I can help with?','Happy to help. Ask me anything else, or reserve a free call with an advisor.','Glad that helped! What else would you like to know?'],s:['Reserve a free call','Request a callback','What does it cost?']},
     {id:'about',k:['who','tutee','connect','company','trust','experience','records','agency','consultancy'],a:[
-      'Tutee Connect guides students from India and South Asia from choosing a course to their first week in Singapore, with one advisor who stays with you through every step. The first consultation is free.',
+      'Tutee Connect guides students from India, the UAE and South Asia from choosing a course to their first week in Singapore, with one advisor who stays with you through every step and offices in Chennai and Dubai. The first consultation is free.',
       'We\'re Tutee Connect, a study and immigration consultancy. For Singapore we cover nine services, from career consultation and college selection to the Student\'s Pass, financial aid and settling in, all with one advisor.'],
       l:['#services','See our nine services'],s:['What services do you offer?','How does it work, step by step?']},
     {id:'services',k:['services','service','offer','offers','provide','package','packages'],a:[
@@ -47,28 +47,28 @@
     {id:'unis',k:['university','universities','college','colleges','ranking','rank','best','top','institution','institutions','polytechnic','private','shortlist'],a:[
       'Singapore\'s top four by the EduRank 2026 ranking are **NUS, NTU, SMU and SUTD**. NUS is **#10** and NTU **#12** in the world in the QS 2027 rankings. There are **126 institutions** that can host a Student\'s Pass, including polytechnics, offshore campuses and EduTrust-certified private institutions.',
       '**NUS** (#10 in the world, QS 2027) and **NTU** (#12) lead, with SMU and SUTD close behind. Beyond them are the polytechnics, offshore campuses and EduTrust-certified private institutions: **126** in all that can host a Student\'s Pass.'],
-      l:['institutions.html','Browse all 126 institutions'],s:['Tell me about NUS','Which institutions teach nursing?','List the polytechnics']},
+      l:['/institutions','Browse all 126 institutions'],s:['Tell me about NUS','Which institutions teach nursing?','List the polytechnics']},
     {id:'apply',k:['need','requirements','require','documents','apply','application','eligibility','eligible','admission','admissions','transcripts','sop','gmat'],a:[
       'Most universities ask for:\n- A valid passport and your academic transcripts\n- An English test score (IELTS, TOEFL or PTE Academic)\n- A statement of purpose and references\nSome postgraduate courses, MBAs especially, also ask for a GMAT and work experience.',
       'You\'ll usually need your passport, transcripts, an IELTS, TOEFL or PTE score, a statement of purpose and references. MBAs often add a GMAT and work experience. We check every document line by line before you submit.'],
       l:['#faq','Read the FAQ'],s:['When should I apply?','Do I need IELTS?']},
     {id:'when',k:['when','deadline','deadlines','intake','intakes','august','timeline','early','month','date'],a:[
-      'The autonomous universities start in **August**. For August 2027, NUS takes international applications from **mid-December 2026 to mid-February 2027**, and the others open around the same time. Private institutions and polytechnics have more intakes. Start about a year ahead.',
-      'Aim to start about a year before you want to begin. NUS\'s window for August 2027 runs from mid-December 2026 to mid-February 2027; private institutions and polytechnics have more than one intake a year.'],
+      'Start about a year before you want to begin, so there\'s time for tests, documents and funding. Intakes and application windows differ by institution and course and change every year, so an advisor confirms the exact dates for yours. Once you have an offer, apply for the Student\'s Pass **2 to 3 months** before your course begins ([ICA](https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student%27s-pass-application-renewal/institutes-of-higher-learning)).',
+      'Aim to start about a year before you want to begin. Each institution sets its own intakes and deadlines, and they change every year, so your advisor checks them for your shortlist.'],
       s:['What do I need to apply?','How does the Student\'s Pass work?']},
     {id:'pass',k:['visa','pass','student','students','solar','ica','permit','approval','ipa','long','take','takes','processing','weeks','days'],a:[
       'After you accept an offer, your institution registers you in **SOLAR** and you apply online.\n- Apply **2 to 3 months** before your course starts\n- ICA usually decides within **a week**, or two if you also need a visa\n- There\'s a processing fee when you apply and an issuance fee when the Pass is issued',
       'The Student\'s Pass is issued by **ICA**. Your university registers you in SOLAR, you complete the application online 2 to 3 months ahead, and a decision usually comes in 1 to 2 weeks. We handle it all the way to your completion formalities in Singapore.'],
       l:['#services','See the Student\'s Pass service'],s:['Is there a visa interview?','Can I work while I study?']},
     {id:'medical',k:['medical','interview','exam','examination','health','biometrics'],a:[
-      'There\'s **no visa interview** for the Student\'s Pass. ICA may ask for a medical examination report depending on your case, and you complete formalities in Singapore after you arrive. We prepare you for each step before you fly.',
-      'No interview is needed. A medical report may be requested depending on your case, and the final formalities happen after you land. We walk you through each one.'],s:['How does the Student\'s Pass work?']},
+      'ICA\'s published Student\'s Pass steps don\'t include an interview. ICA may ask for a medical examination report depending on your case, and you complete formalities in Singapore after you arrive. If anything extra is asked for, an advisor tells you and we prepare you for it before you fly.',
+      'An interview isn\'t one of ICA\'s published steps. A medical report may be requested depending on your case, and the final formalities happen after you land. We walk you through each one.'],s:['How does the Student\'s Pass work?']},
     {id:'english',k:['english','ielts','toefl','pte','language','test','score'],a:[
-      'Courses are taught in English and Singapore has **no immigration language test**; your university sets the score it needs. Most accept IELTS, TOEFL or PTE Academic, and we coach you for the one your university asks for.',
-      'There\'s no language test for immigration. Each university sets its own English requirement (IELTS, TOEFL or PTE Academic), and our language-test service gets you to that score.'],s:['What do I need to apply?']},
+      'University courses are taught in English, and the English score you need is set by your institution. Most ask for IELTS, TOEFL or PTE Academic; some may accept other evidence for some courses, so an advisor confirms what yours accepts. We coach you for the test your university asks for.',
+      'Each university sets its own English requirement (usually IELTS, TOEFL or PTE Academic), and our language-test service coaches you for that score.'],s:['What do I need to apply?']},
     {id:'grant',k:['grant','tuition','moe','bond','subsidy','catch'],a:[
-      'The **MOE Tuition Grant** is a Singapore government grant, open to international students, that substantially lowers tuition at the autonomous universities and polytechnics. In return you work for a Singapore-registered employer for **three years** after graduating.',
-      'It\'s a government grant that cuts your yearly tuition at the autonomous universities and polytechnics, in exchange for a three-year work bond with a Singapore-registered employer. Your advisor shows you the fees with and without it.'],
+      'The **MOE Tuition Grant** is a Singapore government grant, open to international students, that lowers tuition on **selected full-time diploma and undergraduate courses** at the autonomous universities and polytechnics. In return you work for a Singapore-registered employer for **three years** after graduating ([MOE](https://www.moe.gov.sg/financial-matters/tuition-grant-scheme)). It isn\'t offered on most Master\'s or MBA courses, and not every undergraduate course qualifies, so an advisor checks yours.',
+      'It\'s a government grant that cuts your yearly tuition on selected full-time diploma and undergraduate courses (so most Master\'s and MBA students won\'t qualify), in exchange for a three-year work bond with a Singapore-registered employer. Your advisor checks whether your course qualifies and shows you the fees with and without it.'],
       l:['#costs','See funding options'],s:['What does it cost?','Can I get an education loan?']},
     {id:'cost',k:['cost','costs','fee','fees','price','expensive','cheap','afford','budget','living','rent','accommodation','housing'],a:[
       'It depends on your course, housing and lifestyle, and fees change every year, so we don\'t publish figures that go out of date. In your free consultation we build a **personal cost plan** covering tuition, housing, living costs and how to fund them.',
@@ -99,13 +99,13 @@
       'Top-ranked universities, teaching in English, a government tuition grant, and a short flight from home, plus a clear pathway from studying to working there.'],
       l:['#why','See Why Singapore'],s:['Which universities can I apply to?']},
     {id:'contact',k:['contact','phone','whatsapp','email','advisor','consultation','book','reserve','appointment','free'],a:[
-      'The first consultation is free. Reserve a call on the pass in Your free consultation and pick a time, say **request a callback** here, or message us on '+WA+'. You can also email info@tuteeconnect.com.',
+      'The first consultation is free. Reserve a call on the pass in Your free consultation and pick a time, say **request a callback** here, or message us on '+WA+'. In the UAE, call our Dubai office on **+971 55 379 9068**. You can also email info@tuteeconnect.com.',
       'You can reserve a free call with an advisor (just pick a time slot), say **request a callback** and I\'ll take your details, or chat with us right now on '+WA+'.'],
       l:['#enquire','Reserve my free call'],s:['Request a callback','What happens in the consultation?']},
     {id:'edutrust',k:['edutrust','cpe','certified','certification','accredited','accreditation'],a:[
       '**EduTrust** is the quality certification the Committee for Private Education gives private schools in Singapore. A private institution needs it to take international students on a Student\'s Pass, so every private college on our list has it: **EduTrust (4-year)**, **Provisional (1-year)** or **Star**, the highest.',
       'Private colleges in Singapore must hold **EduTrust** certification, from the Committee for Private Education, to enrol international students. On the institutions page each one shows its grade: 4-year, Provisional (1-year) or Star.'],
-      l:['institutions.html','See each institution\'s status'],s:['Private colleges for business','Tell me about SIM']},
+      l:['/institutions','See each institution\'s status'],s:['Private colleges for business','Tell me about SIM']},
     {id:'other',k:['usa','uk','canada','australia','zealand','ireland','germany','france','finland','poland','malaysia','uae','mauritius','abroad','countries','country'],a:[
       'Besides Singapore, Tutee Connect helps students with the USA, UK, Canada, Australia, New Zealand, Ireland, Germany, France, Finland, Poland, Malaysia, the UAE and Mauritius. Your advisor can compare them with Singapore for you.',
       'We also cover the USA, UK, Canada, Australia, New Zealand, Ireland, Germany, France, Finland, Poland, Malaysia, the UAE and Mauritius. Ask for a comparison in your free call.'],
@@ -213,7 +213,7 @@
     if(facet==='work')return u.b==='ICA-listed IHL'?'**'+u.short+'** is an Institute of Higher Learning. Part-time work (up to 16 hours a week in term) is allowed only at institutions on MOM\'s approved list, which includes NUS, NTU, SMU and the polytechnics; your advisor confirms it for '+u.short+'.':'**'+u.n+'** is a private institution ('+u.b+'). Most private institutions are **not** on MOM\'s list for part-time work, so plan your budget without it. Your advisor can confirm.';
     return '**'+u.n+'**'+(u.aka&&u.short!==u.n?' ('+u.short+')':'')+'\n- **Type:** '+tag+'\n'+(u.l?'- **Where:** '+u.l+(area?', '+area+' region':'')+'\n':'')+
       (u.p?'- **Known for:** '+u.p+'\n':'')+(u.qs?'- **Ranking:** '+qsRank(u)+' in the world (QS 2027)'+(u.sg?', #'+u.sg+' in Singapore':'')+'\n':'')+'- **Status:** '+u.b+'\n'+(u.w?'- [Official website]('+u.w+')\n':'')+
-      'Heart it on the [institutions page](institutions.html) and it goes into your consultation pass.';
+      'Heart it on the [institutions page](/institutions) and it goes into your consultation pass.';
   }
   function instCompare(a,b){return '**'+a.short+' vs '+b.short+':**\n'+[a,b].map(function(u){return '- **'+u.short+':** '+(u.t==='Higher Education'?'private institution':u.t.toLowerCase())+(u.l?' in '+u.l:'')+(u.qs?', QS '+qsRank(u):'')+(u.p?'; known for '+u.p.toLowerCase():'');}).join('\n')+
     '\nWhich fits better depends on your marks, course and budget, which an advisor maps on your [free call](#enquire).';}
@@ -223,7 +223,7 @@
     (b.b==='EduTrust Star (4-year)')-(a.b==='EduTrust Star (4-year)')||a.n.localeCompare(b.n);});}
   function instList(list,title,more){var n=list.length;if(!n)return null;
     var top=list.slice(0,6);
-    return title+' (**'+n+'** on this page'+(n>6?', the first six shown':'')+'):\n'+top.map(function(u){return '- '+instLine(u);}).join('\n')+(more||'\nSee them all, with filters, on the [institutions page](institutions.html).');}
+    return title+' (**'+n+'** on this page'+(n>6?', the first six shown':'')+'):\n'+top.map(function(u){return '- '+instLine(u);}).join('\n')+(more||'\nSee them all, with filters, on the [institutions page](/institutions).');}
 
   /* ---------- the page itself, for anything the topics don't cover: ranked with BM25 ---------- */
   var M=null;
@@ -234,14 +234,14 @@
       var q=(s.children[1]||s).textContent.trim(),a=d.querySelector('.ans'),lines=[];
       if(a)[].forEach.call(a.children,function(c){if(c.tagName==='UL')[].forEach.call(c.children,function(li){lines.push('- '+li.textContent.trim());});else lines.push(c.textContent.trim());});
       add(q,lines.join(' '),lines.join('\n'),'#faq','Read the FAQ',q);});
-    (window.__SVC||[]).forEach(function(s){var d=document.createElement('div');d.innerHTML=s.html;var h=d.querySelector('h3'),p=d.querySelector('.sp-main p');if(!h)return;
+    [].forEach.call(document.querySelectorAll('#svcPanel .sp-content'),function(d){var h=d.querySelector('h3'),p=d.querySelector('.sp-main p');if(!h)return;
       var inc=[].map.call(d.querySelectorAll('.sp-card li'),function(li){return li.textContent.trim();});
       add(h.textContent+' service',(p?p.textContent:'')+' '+inc.join(' '),'**'+h.textContent+'.** '+(p?p.textContent:'')+(inc.length?'\n'+inc.map(function(x){return '- '+x;}).join('\n'):''),'#services','See this service','Tell me about your '+h.textContent.toLowerCase()+' service');});
     [].forEach.call(document.querySelectorAll('.jr-panel'),function(p){var h=p.querySelector('h3'),k=p.querySelector('.jr-kick'),t=p.querySelector('.jr-main > p');if(!h)return;
       var li=[].map.call(p.querySelectorAll('.jr-main li'),function(x){return x.textContent.trim();});
       add(h.textContent+' '+(k?k.textContent:'')+' step',(t?t.textContent:'')+' '+li.join(' '),'**'+h.textContent+'.** '+(t?t.textContent:'')+(li.length?'\n'+li.map(function(x){return '- '+x;}).join('\n'):''),'#how','See how it works','What happens at the '+h.textContent.toLowerCase()+' step?');});
     [].forEach.call(document.querySelectorAll('main > section'),function(sec){if(!sec.id||sec.id==='faq'||sec.id==='how'||sec.id==='enquire')return;
-      var h=sec.querySelector('h2');[].forEach.call(sec.querySelectorAll('p, li, h3'),function(p){if(p.closest('.jr-panel,#spContent,.faq-list'))return;var x=p.textContent.replace(/\s+/g,' ').trim();if(x.length<40||x.length>420)return;
+      var h=sec.querySelector('h2');[].forEach.call(sec.querySelectorAll('p, li, h3'),function(p){if(p.closest('.jr-panel,.sp-content,.faq-list'))return;var x=p.textContent.replace(/\s+/g,' ').trim();if(x.length<40||x.length>420)return;
         add((h?h.textContent:'')+' '+(p.tagName==='H3'?x:''),x,x,'#'+sec.id,h?h.textContent.trim():'Show me on the page',null);});});
     docs.forEach(function(x){x.t=toks(x.title).concat(toks(x.title),toks(x.body));x.tf={};x.t.forEach(function(t){x.tf[t]=(x.tf[t]||0)+1;});});
     var df={};docs.forEach(function(x){Object.keys(x.tf).forEach(function(t){df[t]=(df[t]||0)+1;});});
@@ -297,7 +297,7 @@
     if(unsure){ctx={inst:null,id:null};
       return {text:unsure+' An advisor can check it for you on a free call: [reserve a call](#enquire) or message us on '+WA+'.',l:['#enquire','Reserve my free call'],s:['Request a callback','Which universities can I apply to?'],id:'none'};}
     if(asksHowToApply(q)){ctx={inst:null,id:'apply'};
-      return {text:'You apply to each institution directly, online:\n- **Autonomous universities** (NUS, NTU, SMU, SUTD and the others) each run their own admissions portal. For August 2027, NUS takes international applications from **mid-December 2026 to mid-February 2027**\n- **Polytechnics and private institutions** have their own applications, and more than one intake a year\n- Once you accept an offer, your institution registers you in **SOLAR** and you apply for the **Student\'s Pass**\nDeadlines and documents differ by institution and course, so an advisor checks them for your shortlist: [reserve a free call](#enquire).',
+      return {text:'You apply to each institution directly, online:\n- **Autonomous universities** (NUS, NTU, SMU, SUTD and the others) each run their own admissions portal\n- **Polytechnics and private institutions** have their own applications too\n- Once you accept an offer, your institution registers you in **SOLAR** and you apply for the **Student\'s Pass**\nDeadlines and documents differ by institution and course, so an advisor checks them for your shortlist: [reserve a free call](#enquire).',
         l:['#enquire','Reserve my free call'],s:['What do I need to apply?','How does the Student\'s Pass work?'],id:'apply'};}
     var facet=(FACETS.filter(function(f){return f[1].test(q);})[0]||[])[0]||null;
     /* institutions by name; two of them is a comparison */
@@ -315,7 +315,7 @@
     if(mon&&/\b(intakes?|intak\w*|start|starting|batch|session|programs?|programmes?|courses?|admissions?)\b/.test(q)&&!/^aug/.test(mon[1])){
       var mname=fold(mon[1]);mname={jan:'January',feb:'February',mar:'March',apr:'April',jun:'June',jul:'July',sep:'September',sept:'September',oct:'October',nov:'November',dec:'December'}[mname]||(mname.charAt(0).toUpperCase()+mname.slice(1));
       ctx={inst:null,id:'when'};
-      return {text:'The autonomous universities (NUS, NTU, SMU, SUTD and the others) take international undergraduates in **August** only. A **'+mname+'** start is offered mainly by private institutions and some polytechnic courses, and which courses run in '+mname+' changes every year, so I can\'t give you a reliable list here.\n\nAn advisor can check the current '+mname+' intakes for your subject, free: [reserve a call](#enquire) or message us on '+WA+'.',
+      return {text:'Intake months differ by institution and course, and which courses start in **'+mname+'** changes every year, so I can\'t give you a reliable list here.\n\nAn advisor can check the current '+mname+' intakes for your subject, free: [reserve a call](#enquire) or message us on '+WA+'.',
         l:['#enquire','Reserve my free call'],s:['Request a callback','When should I apply?','List private institutions'],id:'when'};}
     /* "universities near Gardens by the Bay": match the place to the neighbourhoods on the institution list */
     var nearQ=/\b(near|nearby|close to|closest to|nearest|next to|walking distance|close by|around|distance from)\b/.test(q);
@@ -324,8 +324,8 @@
     if(nearQ&&!(DB&&DB.length)){
       var spot0=LANDMARKS.filter(function(x){return x[1].test(q);})[0];
       if(spot0){ctx={inst:null,id:'list'};
-        return {text:'**'+spot0[0]+'** is closest to the institutions in '+spot0[3]+'. I couldn\'t load the institution list just now to name them, so open the [institutions page](institutions.html) and look for those areas, or ask an advisor on your free call.',
-          l:['institutions.html','Browse all 126 institutions'],s:['Request a callback','List the polytechnics'],id:'list'};}
+        return {text:'**'+spot0[0]+'** is closest to the institutions in '+spot0[3]+'. I couldn\'t load the institution list just now to name them, so open the [institutions page](/institutions) and look for those areas, or ask an advisor on your free call.',
+          l:['/institutions','Browse all 126 institutions'],s:['Request a callback','List the polytechnics'],id:'list'};}
     }
     if(nearQ&&DB&&DB.length){
       var spot=LANDMARKS.filter(function(x){return x[1].test(q);})[0];
@@ -412,19 +412,19 @@
     if(stage==='email'){
       if(!EMAIL_RE.test(q))return {text:'That doesn\'t look like a valid email address. Could you check it, or type *cancel*?'};
       lead.email=q.slice(0,200);stage='idle';
-      return submitLead().then(function(res){return res&&res.success
+      return submitLead().then(function(res){if(res&&res.success&&window.tcTrack)window.tcTrack('chat_lead',{form_location:'Tutee AI chat',lead_id:res.lead_id||''});return res&&res.success
         ?{text:'✅ **Done!** An advisor will contact you within one working day.\n\nAnything else I can help with in the meantime?',s:['What does it cost?','How does the Student\'s Pass work?']}
         :{text:'Sorry, that didn\'t go through. Please use the [consultation form](#enquire) or message us on '+WA+'.'};},
         function(){return {text:'Network error while sending. Please use the [consultation form](#enquire) or message us on '+WA+'.'};});}
     if(LEAD_RE.test(q.trim())){stage='name';lead={name:'',phone:'',email:''};
-      return {text:'Happy to set that up. An advisor reviews your profile personally and replies within **one working day**.\n\nWhat\'s your **full name**? (Type *cancel* any time to stop.)'};}
+      return {text:'Happy to set that up. An advisor reviews your profile personally and replies within **one working day**. By sharing your details, you agree that Tutee Connect may contact you by phone, email or WhatsApp about your enquiry ([Privacy Policy](https://tuteeconnect.com/privacy-policy.html)).\n\nWhat\'s your **full name**? (Type *cancel* any time to stop.)'};}
     return null;
   }
 
   /* ---------- a small, safe markdown: **bold**, *italic*, [text](#id | page.html | https://), "- " lists ---------- */
   function md(text){
     var inline=function(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s).,!?]|$)/g,'$1<i>$2</i>')
-      .replace(/\[([^\]]+)\]\((#[\w-]+|[\w-]+\.html(?:#[\w-]+)?|https:\/\/[^\s)]+)\)/g,function(m,t,h){return '<a href="'+h+'"'+(/^https:/.test(h)?' target="_blank" rel="noopener"':'')+'>'+t+'</a>';});};
+      .replace(/\[([^\]]+)\]\((#[\w-]+|[\w-]+\.html(?:#[\w-]+)?|\/[\w-]*(?:#[\w-]+)?|https:\/\/[^\s)]+)\)/g,function(m,t,h){return '<a href="'+h+'"'+(/^https:/.test(h)?' target="_blank" rel="noopener"':'')+'>'+t+'</a>';});};
     var out=[],ul=null;
     String(text).split('\n').forEach(function(line){var l=line.trim();
       if(/^[-•]\s+/.test(l)){(ul=ul||[]).push('<li>'+inline(l.replace(/^[-•]\s+/,''))+'</li>');return;}
@@ -479,7 +479,7 @@
     var last=history[history.length-1];setChips(!history.length?CHIPS:last&&last.role==='bot'?last.s:[]);}
   function ask(q){
     q=String(q||'').trim();if(!q||busy)return;
-    if(/^reserve (a|my) free call$/i.test(q)){add('me','<p>'+esc(q)+'</p>');close();var a=document.querySelector('a[href="#enquire"]');if(a)a.click();return;}
+    if(/^reserve (a|my) free call$/i.test(q)){add('me','<p>'+esc(q)+'</p>');close();var a=document.querySelector('a[href="#enquire"]');if(a)a.click();if(window.tcSetCta)window.tcSetCta('chat');return;}
     busy=true;input.value='';add('me','<p>'+esc(q)+'</p>');setChips([]);
     history.push({role:'user',text:q});persist();
     var dots=add('bot typing','<span></span><span></span><span></span>'),t0=Date.now();

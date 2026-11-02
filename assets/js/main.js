@@ -468,16 +468,16 @@
   /* ------------------------------------------------------------------ *
    * 10. AI counsellor panel.
    * ------------------------------------------------------------------ */
-  var CHAT_WELCOME = "Hi! 👋 I'm your **Tutee Connect AI Counsellor**. \n\nI can answer questions about Singapore Student's Passes, top Singapore institutions, and our 99% success rate programs. How can I help you today?";
+  var CHAT_WELCOME = "Hi! 👋 I'm your **Tutee Connect AI Counsellor**. \n\nI can answer questions about Singapore Student's Passes, top Singapore institutions, funding and life after graduation. How can I help you today?";
 
   function cannedReply(text) {
     var q = text.toLowerCase();
     if (/visa|pass|student's pass|solar|ica|refus/.test(q))
-      return 'Singapore issues a **Student\'s Pass**, applied for through **SOLAR** by your institution and approved by **ICA**. Apply **two to three months before your course starts**, then complete formalities on arrival — biometrics and a **medical examination**. There is **no credibility interview**, so the decisive work is documentary. Tutee Connect boasts a **99% Singapore Student\'s Pass Success Rate**, with rigorous documentation support so you are fully prepared.';
+      return 'Singapore issues a **Student\'s Pass**, applied for through **SOLAR** by your institution and approved by **ICA**. Apply **two to three months before your course starts**, then complete formalities on arrival — biometrics and a **medical examination**. ICA\'s published steps do not include an interview, so the main work is documentary, and we help you prepare every document. The decision is always ICA\'s.';
     if (/scholarship|fund|financial|aid|bursar/.test(q))
       return 'Singapore\'s big one is the **MOE Tuition Grant**, which is open to **international students** and roughly **halves your tuition** — in return for a **three-year bond** working for a Singapore-registered employer after you graduate. On top of that the institutions offer generous merit scholarships. We analyse your academic profile and help you apply where you have the highest chance of securing funding.';
     if (/cost|fee|tuition|money|expense/.test(q))
-      return 'It depends enormously on whether you take the MOE Tuition Grant. At NUS in **AY2026/27**, an international student on the grant pays about **S$21,000 to S$30,000 a year** for most programs, and about **S$33,000 to S$45,000 without it**. Private institutions are generally lower and are not covered by the grant. We help students secure **non-collateral education loans** and find permitted part-time work.';
+      return 'It depends enormously on whether you take the MOE Tuition Grant. The grant is for selected full-time diploma and undergraduate courses, and fees change every year, so an advisor shows you the current figures for your course in a free consultation. We help students apply for **non-collateral education loans** and find permitted part-time work.';
     if (/job|work|earn|part.?time|employment pass|compass/.test(q))
       return "This one needs care. You may work **16 hours a week in term time** — and without an hourly cap during vacation — **only if your institution is on the Ministry of Manpower's specified list**, which is essentially the autonomous universities, the polytechnics and ITE. Students at **most private institutions may not work at all**. After graduating from an Institute of Higher Learning you can take a **one-year Long-Term Visit Pass** to job-hunt (you cannot work on it), then move to an **Employment Pass**. Our 'Earn While You Learn' initiative guides eligible students on securing these jobs immediately upon arrival.";
     if (/ielts|pte|duolingo|gmat|exam|english/.test(q))

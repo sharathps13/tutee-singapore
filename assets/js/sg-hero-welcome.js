@@ -115,7 +115,8 @@
     if(goTxt)goTxt.textContent=on?LABEL[lv]:'Start my journey';
     if(cls){if(on)cls.dataset.set='1';else delete cls.dataset.set;setText(cls,on?b.getAttribute('data-short'):'Your choice');passLabel();}
     var sel=document.getElementById('f-level');
-    if(sel){sel.value=lv;try{sel.dispatchEvent(new Event('change',{bubbles:true}));}catch(e){}}
+    /* not bubbling: the form's own listeners update, but analytics.js does not count a chip tap as starting the form */
+    if(sel){sel.value=lv;try{sel.dispatchEvent(new Event('change'));}catch(e){}}
     if(go&&!reduce){go.classList.remove('pop');void go.offsetWidth;go.classList.add('pop');}
   });});
 })();
