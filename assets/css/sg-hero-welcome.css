@@ -108,6 +108,9 @@ html[data-mode="dark"] .wh-motes i{background:radial-gradient(circle,rgba(255,21
 /* its colon stays in the text (the heading reads "...students: Your journey...") but takes no space on screen */
 .wh-kw-sep{font-size:0}
 .wh-lede{margin:18px 0 0;max-width:44ch;font-size:clamp(16.5px,1.3vw,18.5px);line-height:1.65;color:var(--wh-sub);font-weight:500}
+/* a campaign lede's condition line (assets/js/personalise.js); hidden on the page as published */
+.wh-pnote{margin:8px 0 0;max-width:52ch;font-size:13px;line-height:1.5;color:var(--wh-sub);opacity:.85}
+.wh-pnote[hidden]{display:none}
 .wh-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:22px}
 .wh-pick-l{width:100%;margin-bottom:4px;font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--wh-sub)}
 .wh-pick button{min-height:44px;padding:0 18px;border-radius:999px;font:700 15px/1 var(--body);color:var(--wh-ink);cursor:pointer;

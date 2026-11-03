@@ -97,11 +97,25 @@ const FIELD_LIMITS = {
 // still forwarded, under its own row — the brief asks for *all* submitted
 // information, and a field added to the markup should not silently vanish just
 // because this file has not been updated to know about it.
+// Campaign personalisation (assets/js/personalise.js) sends these six as enums.
+// Anything off the list is dropped, so free text can never reach the sheet this way.
+const P_LEVELS = ['ug', 'pg', 'mba', 'diploma', 'phd'];
+const P_INTERESTS = ['career', 'family_during_study', 'family_long_term', 'post_study_work',
+  'affordability', 'education_quality', 'lifestyle'];
+const P_FIELDS = {
+  campaign_market: ['india', 'uae'],
+  campaign_level: P_LEVELS,
+  campaign_interest: P_INTERESTS,
+  selected_level: [...P_LEVELS, 'none'],
+  effective_level: P_LEVELS,
+  effective_interest: P_INTERESTS,
+};
 const KNOWN_FIELDS = new Set(['name', 'email', 'phone', 'phone_number',
   'country_code', 'destination', 'from_name', 'page', 'botcheck',
   'access_key', 'subject', 'state', 'course', 'call_time', 'shortlist',
   'study_level', 'intake', 'form_location', 'utm_source', 'utm_medium',
-  'utm_campaign', 'utm_content', 'gclid', 'cta_source', 'qualification', 'english_test']);
+  'utm_campaign', 'utm_content', 'gclid', 'cta_source', 'qualification', 'english_test',
+  ...Object.keys(P_FIELDS)]);
 const MAX_EXTRA_FIELDS = 12;
 
 /** Collapse whitespace and strip CR/LF.
@@ -189,9 +203,20 @@ export function parsePayload(raw) {
       .map((k) => clean(data[k], 100)).filter(Boolean),
     // Google Ads click id, so a qualified lead can later be uploaded as an offline conversion
     gclid: clean(data.gclid, 200),
+    p: personalisation(data),
     extras,
     botcheck: data.botcheck,
   };
+}
+
+/** The personalisation fields that are on their allow-lists; the rest become ''. */
+export function personalisation(data) {
+  const out = {};
+  for (const [key, allowed] of Object.entries(P_FIELDS)) {
+    const value = clean(data[key], 32).toLowerCase();
+    out[key] = allowed.includes(value) ? value : '';
+  }
+  return out;
 }
 
 /** "Master's – Data Science (Next intake) · B.Tech, 72% · English: Test booked":
@@ -214,7 +239,17 @@ export function leadSource(f, country, leadRef = '') {
     + (f.utm.length ? ` (${f.utm.join(' / ')})` : '')
     + (f.cta_source && f.cta_source !== 'direct' ? ` · via ${f.cta_source}` : '')
     + (f.gclid ? ` · gclid ${f.gclid}` : '')
+    + personalisationNote(f.p)
     + (leadRef ? ` · ref ${leadRef}` : '');
+}
+
+/** " · p: india/ug/career → pg": the campaign link's values, then the level the
+ * visitor chose on the page when they changed it. Empty when neither is set. */
+export function personalisationNote(p) {
+  if (!p) return '';
+  const campaign = [p.campaign_market, p.campaign_level, p.campaign_interest].filter(Boolean).join('/');
+  if (!campaign && !p.selected_level) return '';
+  return ` · p: ${campaign || 'none'}${p.selected_level ? ` → ${p.selected_level}` : ''}`;
 }
 
 /** Mirror of the client-side rules. The browser check is for UX; this one is the

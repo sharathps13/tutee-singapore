@@ -37,7 +37,7 @@
 <link rel="preload" href="assets/fonts/source-serif-4-display-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/sg-fonts.css?v=7ce39eb485">
 <link rel="stylesheet" href="assets/css/sg-landing.css?v=jh11">
-<link rel="stylesheet" href="assets/css/sg-hero-welcome.css?v=10">
+<link rel="stylesheet" href="assets/css/sg-hero-welcome.css?v=11">
 <link rel="stylesheet" href="assets/css/sg-pathway.css?v=8">
 <link rel="stylesheet" href="assets/css/sg-enhance.css?v=15">
 <link rel="stylesheet" href="assets/css/sg-select.css?v=7">
@@ -86,8 +86,9 @@
       <p class="wh-hello"><span class="wh-sr">Welcome to Singapore</span><span class="wh-words" aria-hidden="true"><span class="wh-word on" lang="en">Welcome.</span><span class="wh-word" lang="ms">Selamat datang.</span><span class="wh-word" lang="zh">欢迎</span><span class="wh-word" lang="ta">வணக்கம்.</span></span><span class="wh-langs" aria-hidden="true"><i class="on">English</i><i>Malay</i><i>Mandarin</i><i>Tamil</i></span></p>
       <!-- the search phrase leads the H1 as a small line above the display slogan, which is unchanged. The colon stays in the
            text flow (only shrunk to nothing), so the heading reads as one sentence: "...Indian students: Your journey..." -->
-      <h1 class="wh-title" id="hwTitle"><span class="wh-kw">Study in Singapore for Indian students<span class="wh-kw-sep">:</span></span> Your journey to a Singapore degree starts with <em>one free call.</em></h1>
-      <p class="wh-lede">We guide students from India, the UAE and South Asia from choosing a course to their first week in the city, with offices in Chennai and Dubai, and stay with you through every step in between.</p>
+      <h1 class="wh-title" id="hwTitle"><span class="wh-kw"><span data-p-slot="kicker">Study in Singapore for Indian students</span><span class="wh-kw-sep">:</span></span> Your journey to a Singapore degree starts with <em>one free call.</em></h1>
+      <p class="wh-lede" data-p-slot="lede">We guide students from India, the UAE and South Asia from choosing a course to their first week in the city, with offices in Chennai and Dubai, and stay with you through every step in between.</p>
+      <p class="wh-pnote" data-p-note="lede" hidden></p>
       <div class="wh-pick" role="group" aria-labelledby="jhPickL">
         <span class="wh-pick-l" id="jhPickL">I'm looking at</span>
         <button type="button" aria-pressed="false" data-level="Bachelor's degree" data-short="Bachelor's">Bachelor's</button>
@@ -127,6 +128,201 @@
   </div>
   <a class="wh-scroll" href="#why"><span>Start exploring</span><i aria-hidden="true"></i></a>
 </section>
+<!-- Campaign personalisation (assets/js/personalise.js): every line below is sourced and approved in the
+     personalisation spec. Only allow-listed URL values select an entry; nothing from the URL is shown. -->
+<script type="application/json" id="tc-personalise">
+{
+ "enabled": true,
+ "supports": {
+  "market": [
+   "india",
+   "uae"
+  ],
+  "level": [
+   "ug",
+   "pg",
+   "mba",
+   "diploma",
+   "phd"
+  ],
+  "interest": [
+   "career",
+   "family_during_study",
+   "family_long_term",
+   "post_study_work",
+   "affordability",
+   "education_quality",
+   "lifestyle"
+  ]
+ },
+ "verdicts": {
+  "family_during_study": "do_not_use"
+ },
+ "levelChip": {
+  "selector": ".wh-pick button",
+  "attr": "data-level",
+  "map": {
+   "ug": "Bachelor's degree",
+   "pg": "Master's degree",
+   "mba": "MBA",
+   "diploma": "Diploma or polytechnic",
+   "phd": "PhD"
+  }
+ },
+ "slots": {
+  "kicker": {
+   "market.uae": {
+    "text": "Study in Singapore from the UAE",
+    "fact": false,
+    "src": "market"
+   }
+  },
+  "lede": {
+   "interest.education_quality": {
+    "text": "Study at universities ranked among the world's top 15.",
+    "note": "QS World University Rankings 2027; entry is competitive and set by each university.",
+    "src": "https://www.ntu.edu.sg/soh/news-events/news/detail/ntu-maintains-global-12th-position-in-qs-world-university-rankings-2027-for-second-consecutive-year"
+   },
+   "interest.lifestyle": {
+    "text": "One of the world's safest cities, a short flight from home.",
+    "note": "Safety data: Gallup, via the Singapore Government; flight times vary.",
+    "src": "https://www.sg101.gov.sg/resources/archives/singapore-is-the-safest-country-in-the-world-in-2025"
+   },
+   "interest.career": {
+    "text": "Graduate into one of Asia's leading job markets, with a degree employers recognise.",
+    "note": "Work after study needs an employer-sponsored pass that meets MOM's salary and COMPASS criteria; jobs are not guaranteed.",
+    "src": "https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility"
+   },
+   "interest.post_study_work": {
+    "text": "Graduates of Singapore's public universities and polytechnics can stay up to a year to look for work.",
+    "note": "Applies to approved public and listed institutions only; the pass is for job search, and work needs a separate work pass.",
+    "src": "https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/long-term-visit-pass/long-term-visit-pass-application-renewal/graduate-from-an-institute-of-higher-learning-seeking-employment-in-singapore"
+   },
+   "interest.affordability": {
+    "text": "Government tuition support is available for selected diploma and bachelor's courses.",
+    "note": "Selected full-time diploma and undergraduate courses at public institutions only, with a 3-year bond to work in Singapore.",
+    "src": "https://www.moe.gov.sg/financial-matters/tuition-grant-scheme/overview"
+   },
+   "level.pg+interest.affordability": {
+    "useDefault": true
+   },
+   "level.mba+interest.affordability": {
+    "useDefault": true
+   },
+   "level.phd+interest.affordability": {
+    "useDefault": true
+   },
+   "interest.family_long_term": {
+    "text": "Build a career first, and bring your family once you qualify for a work pass.",
+    "note": "Family passes depend on the work-pass holder's salary and MOM approval; permanent residence is discretionary.",
+    "src": "https://www.mom.gov.sg/passes-and-permits/dependants-pass/eligibility"
+   }
+  }
+ },
+ "promote": {
+  "interest.career": [
+   {
+    "move": "#pathway",
+    "before": "#services"
+   }
+  ],
+  "interest.post_study_work": [
+   {
+    "move": "#pathway",
+    "before": "#services"
+   }
+  ],
+  "interest.family_during_study": [
+   {
+    "move": "#family",
+    "before": "#services"
+   }
+  ],
+  "interest.family_long_term": [
+   {
+    "move": "#family",
+    "before": "#services"
+   }
+  ],
+  "interest.affordability": [
+   {
+    "move": "#costs",
+    "before": "#services"
+   }
+  ],
+  "interest.education_quality": [
+   {
+    "move": "#universities",
+    "before": "#services"
+   }
+  ]
+ },
+ "moveFirst": {
+  "market.uae": [
+   {
+    "move": "[data-office=\"dubai\"]"
+   }
+  ]
+ },
+ "faq": {
+  "list": "#faqList",
+  "max": 3,
+  "first": {
+   "market.uae": [
+    "apply-from-uae"
+   ],
+   "interest.career": [
+    "part-time",
+    "post-study"
+   ],
+   "interest.post_study_work": [
+    "post-study"
+   ],
+   "interest.affordability": [
+    "tuition-grant",
+    "cost",
+    "loan"
+   ],
+   "interest.family_during_study": [
+    "family"
+   ],
+   "interest.family_long_term": [
+    "family"
+   ],
+   "interest.education_quality": [
+    "what-need"
+   ],
+   "level.ug": [
+    "after-12th",
+    "tuition-grant",
+    "when-apply"
+   ],
+   "level.pg": [
+    "post-study",
+    "private-institution",
+    "cost"
+   ],
+   "level.mba": [
+    "cost",
+    "loan",
+    "post-study"
+   ],
+   "level.diploma": [
+    "tuition-grant",
+    "after-12th",
+    "private-institution"
+   ],
+   "level.phd": [
+    "what-need",
+    "post-study",
+    "family"
+   ]
+  }
+ }
+}
+</script>
+<script src="assets/js/personalise.js?v=3"></script>
+
 
 <section class="facts" aria-label="Singapore at a glance">
   <ul>
@@ -417,7 +613,7 @@
       <button type="button" data-cat="Money" aria-pressed="false">Money</button>
       <button type="button" data-cat="Work and after" aria-pressed="false">Work and after</button>
     </div>
-    <div class="faq-list" id="faqList"><details class="faq-item" data-cat="Admissions"><summary><span class="cat">Admissions</span><span>What do I need to apply?</span><span class="pm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>Most universities ask for:</p><ul><li>A valid passport and your academic transcripts (your Class 12 marks for a Bachelor's, your degree for a Master's)</li><li>An English test score (IELTS, TOEFL or PTE Academic)</li><li>A statement of purpose and references</li></ul><p>Each institution sets its own academic and English entry scores, so your counsellor will confirm what your course asks for. Some postgraduate courses, MBAs especially, also ask for a GMAT and work experience.</p></div></details><details class="faq-item" data-cat="Admissions"><summary><span class="cat">Admissions</span><span>Can I study in Singapore without IELTS?</span><span class="pm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>It depends on the institution, because each one sets its own English requirement for admission. Most ask for IELTS, TOEFL or PTE Academic. Some may accept other evidence of English, such as English-medium schooling, for some courses, but this varies, so your counsellor will confirm what your shortlisted institutions accept before you book a test.</p><p>Once you have an offer, your institution registers you in SOLAR and you apply for your Student's Pass (<a href="https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning" target="_blank" rel="noopener">ICA</a>, checked October 2026).</p></div></details><details class="faq-item" data-cat="Admissions"><summary><span class="cat">Admissions</span><span>Can I study in Singapore after 12th?</span><span class="pm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>Yes. After Class 12, the usual routes are a Bachelor's degree at a university or a diploma at a polytechnic or private institution. Each institution sets its own entry requirements for Indian boards (CBSE, ISC and state boards), so your counsellor will confirm which courses your marks qualify for.</p><p>Selected full-time diploma and undergraduate courses carry the MOE Tuition Grant, which comes with a three-year bond (<a href="https://www.moe.gov.sg/financial-matters/tuition-grant-scheme" target="_blank" rel="noopener">MOE</a>, checked October 2026).</p></div></details><details class="faq-item" data-cat="Admissions"><summary><span class="cat">Admissions</span><span>When should I apply?</span><span class="pm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>Start about a year before you want to begin, so there's time for tests, documents and funding. Intakes and application windows differ by institution and course, and they change every year, so your counsellor will confirm the exact dates for your course.</p><p>Once you have an offer, apply for your Student's Pass 2 to 3 months before your course begins (<a href="https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning" target="_blank" rel="noopener">ICA</a>, checked October 2026).</p></div></details><details class="faq-item" data-cat="Admissions"><summary><span class="cat">Admissions</span><span>Can I study at a private institution on a Student's Pass?</span><span class="pm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>Only at an EduTrust-certified one: ICA says only EduTrust-certified private education institutions can offer places to international students (<a href="https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/approved-private-education-institutions" target="_blank" rel="noopener">ICA</a>, checked October 2026).</p><p>Check the work rules too. Part-time work in term is allowed only at institutions on the <a href="https://www.mom.gov.sg/passes-and-permits/work-pass-exemption-for-foreign-students" target="_blank" rel="noopener">Ministry of Manpower's approved list</a>, and most private institutions are not on it. Your counsellor will confirm the current status of the institution you choose.</p></div></details><details class="faq-item" data-cat="Student's Pass"><summary><span class="cat">Student's Pass</span><span>How does the Student's Pass process work?</span><span class="pm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>After you accept an offer, your institution registers you in SOLAR and you complete the application online.</p><ul><li>Apply 2 to 3 months before your course starts</li><li>ICA usually decides within 1 week, or 2 weeks if you need a visa</li><li>You pay a processing fee when you apply and an issuance fee when the Pass is issued</li></ul><p>These timings are from <a href="https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning" target="_blank" rel="noopener">ICA's page for universities and polytechnics</a> (checked October 2026); for EduTrust private institutions, <a href="https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/approved-private-education-institutions" target="_blank" rel="noopener">ICA</a> says within 2 weeks. We confirm the current ICA fees with you during your consultation.</p></div></details><details class="faq-item" data-cat="Student's Pass"><summary><span class="cat">Student's Pass</span><span>Do I need a medical exam or interview?</span><span class="pm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>ICA may ask for a medical examination report, depending on your case, and you complete formalities in Singapore after arrival. ICA's published Student's Pass steps don't include an interview; if ICA or your institution asks for anything extra, your counsellor will tell you and we prepare you for it before you fly.</p></div></details><details class="faq-item" data-cat="Student's Pass"><summary><span class="cat">Student's Pass</span><span>I live in the UAE. Can I apply from there?</span><span class="pm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>Yes. The Student's Pass application is made online after your institution registers you in SOLAR, and ICA usually decides within 1 week, or 2 weeks if you also need an entry visa (<a href="https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning" target="_blank" rel="noopener">ICA</a>, checked October 2026). So the steps are the same whether you live in India or the UAE.</p><p>Whether you need that visa, and which documents ICA asks for as a UAE resident, your counsellor will confirm. You can also visit our Dubai office (Tutee Connect LLC FZ, Meydan Grandstand) or call <a href="tel:+971553799068">+971 55 379 9068</a>.</p></div></details><details class="faq-item" data-cat="Money"><summary><span class="cat">Money</span><span>What is the Tuition Grant, and what's the catch?</span><span class="pm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>It's a Singapore government grant, open to international students, that lowers tuition on selected full-time diploma and undergraduate courses at the autonomous universities and polytechnics. In return you sign a bond to work for a Singapore-registered employer for three years after graduating (<a href="https://www.moe.gov.sg/financial-matters/tuition-grant-scheme" target="_blank" rel="noopener">MOE</a>, checked November 2026).</p><p>MOE offers it only on selected full-time diploma and undergraduate courses, so most Master's and MBA students won't qualify, and not every undergraduate course does either. Check with your counsellor before counting on it; your advisor shows you exact fees with and without the grant for your course.</p></div></details><details class="faq-item" data-cat="Money"><summary><span class="cat">Money</span><span>How much does it cost to study in Singapore from India?</span><span class="pm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>It depends on your course, your housing and your lifestyle, and fees are revised every year, so we don't publish figures that go out of date. The main parts of your budget are:</p><ul><li>Tuition, set by your institution, and lower on courses that carry the <a href="https://www.moe.gov.sg/financial-matters/tuition-grant-scheme" target="_blank" rel="noopener">MOE Tuition Grant</a></li><li>Student's Pass fees: a processing fee when you apply and an issuance fee when the Pass is issued (<a href="https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning" target="_blank" rel="noopener">ICA</a>, checked October 2026)</li><li>Housing, food, transport and day-to-day living costs</li><li>Flights and settling-in costs</li></ul><p>In your free consultation, a counsellor builds a personal budget for you in INR or AED, covering tuition, housing, living costs and how to fund them.</p></div></details><details class="faq-item" data-cat="Money"><summary><span class="cat">Money</span><span>Can I get an education loan?</span><span class="pm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>Yes. Through our banking partners we arrange collateral and non-collateral education loans covering tuition, accommodation and living costs. We'll show you the repayment plan before you sign.</p></div></details><details class="faq-item" data-cat="Work and after"><summary><span class="cat">Work and after</span><span>Can I work part-time while I study?</span><span class="pm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>Only at institutions on the <a href="https://www.mom.gov.sg/passes-and-permits/work-pass-exemption-for-foreign-students" target="_blank" rel="noopener">Ministry of Manpower's approved list</a>, which includes NUS, NTU, SMU and the polytechnics. There you can work up to 16 hours a week in term and without a limit in official vacations. Most private institutions are not on the list, and exchange students can't work (checked October 2026).</p></div></details><details class="faq-item" data-cat="Work and after"><summary><span class="cat">Work and after</span><span>Is there a post-study work visa in Singapore?</span><span class="pm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>No, Singapore has no dedicated post-study work visa. Graduates of an Institute of Higher Learning can apply for a one-year, non-renewable Long-Term Visit Pass to look for work, but can't work on it (<a href="https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/long-term-visit-pass/long-term-visit-pass-application-renewal/graduate-from-an-institute-of-higher-learning-seeking-employment-in-singapore" target="_blank" rel="noopener">ICA</a>). Once hired, you move to an Employment Pass.</p><p>The Employment Pass needs a qualifying salary and 40 points on MOM's COMPASS framework (<a href="https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility" target="_blank" rel="noopener">MOM</a>, checked October 2026). The salary criteria rise on 1 January 2027, and we'll walk you through the current figures for your field.</p></div></details><details class="faq-item" data-cat="Work and after"><summary><span class="cat">Work and after</span><span>Can my family join me?</span><span class="pm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>Not on a Student's Pass. Once you hold an Employment Pass or S Pass, your spouse and children under 21 can join on a Dependant's Pass if you meet the salary criteria. Parents can come on a Long-Term Visit Pass at a higher salary level. The rules are set by <a href="https://www.mom.gov.sg/passes-and-permits/dependants-pass" target="_blank" rel="noopener">MOM</a>, and we check your family's eligibility against them in your consultation.</p></div></details></div>
+    <div class="faq-list" id="faqList"><details class="faq-item" data-faq-id="what-need" data-cat="Admissions"><summary><span class="cat">Admissions</span><span>What do I need to apply?</span><span class="pm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>Most universities ask for:</p><ul><li>A valid passport and your academic transcripts (your Class 12 marks for a Bachelor's, your degree for a Master's)</li><li>An English test score (IELTS, TOEFL or PTE Academic)</li><li>A statement of purpose and references</li></ul><p>Each institution sets its own academic and English entry scores, so your counsellor will confirm what your course asks for. Some postgraduate courses, MBAs especially, also ask for a GMAT and work experience.</p></div></details><details class="faq-item" data-faq-id="without-ielts" data-cat="Admissions"><summary><span class="cat">Admissions</span><span>Can I study in Singapore without IELTS?</span><span class="pm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>It depends on the institution, because each one sets its own English requirement for admission. Most ask for IELTS, TOEFL or PTE Academic. Some may accept other evidence of English, such as English-medium schooling, for some courses, but this varies, so your counsellor will confirm what your shortlisted institutions accept before you book a test.</p><p>Once you have an offer, your institution registers you in SOLAR and you apply for your Student's Pass (<a href="https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning" target="_blank" rel="noopener">ICA</a>, checked October 2026).</p></div></details><details class="faq-item" data-faq-id="after-12th" data-cat="Admissions"><summary><span class="cat">Admissions</span><span>Can I study in Singapore after 12th?</span><span class="pm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>Yes. After Class 12, the usual routes are a Bachelor's degree at a university or a diploma at a polytechnic or private institution. Each institution sets its own entry requirements for Indian boards (CBSE, ISC and state boards), so your counsellor will confirm which courses your marks qualify for.</p><p>Selected full-time diploma and undergraduate courses carry the MOE Tuition Grant, which comes with a three-year bond (<a href="https://www.moe.gov.sg/financial-matters/tuition-grant-scheme" target="_blank" rel="noopener">MOE</a>, checked October 2026).</p></div></details><details class="faq-item" data-faq-id="when-apply" data-cat="Admissions"><summary><span class="cat">Admissions</span><span>When should I apply?</span><span class="pm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>Start about a year before you want to begin, so there's time for tests, documents and funding. Intakes and application windows differ by institution and course, and they change every year, so your counsellor will confirm the exact dates for your course.</p><p>Once you have an offer, apply for your Student's Pass 2 to 3 months before your course begins (<a href="https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning" target="_blank" rel="noopener">ICA</a>, checked October 2026).</p></div></details><details class="faq-item" data-faq-id="private-institution" data-cat="Admissions"><summary><span class="cat">Admissions</span><span>Can I study at a private institution on a Student's Pass?</span><span class="pm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>Only at an EduTrust-certified one: ICA says only EduTrust-certified private education institutions can offer places to international students (<a href="https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/approved-private-education-institutions" target="_blank" rel="noopener">ICA</a>, checked October 2026).</p><p>Check the work rules too. Part-time work in term is allowed only at institutions on the <a href="https://www.mom.gov.sg/passes-and-permits/work-pass-exemption-for-foreign-students" target="_blank" rel="noopener">Ministry of Manpower's approved list</a>, and most private institutions are not on it. Your counsellor will confirm the current status of the institution you choose.</p></div></details><details class="faq-item" data-faq-id="sp-process" data-cat="Student's Pass"><summary><span class="cat">Student's Pass</span><span>How does the Student's Pass process work?</span><span class="pm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>After you accept an offer, your institution registers you in SOLAR and you complete the application online.</p><ul><li>Apply 2 to 3 months before your course starts</li><li>ICA usually decides within 1 week, or 2 weeks if you need a visa</li><li>You pay a processing fee when you apply and an issuance fee when the Pass is issued</li></ul><p>These timings are from <a href="https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning" target="_blank" rel="noopener">ICA's page for universities and polytechnics</a> (checked October 2026); for EduTrust private institutions, <a href="https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/approved-private-education-institutions" target="_blank" rel="noopener">ICA</a> says within 2 weeks. We confirm the current ICA fees with you during your consultation.</p></div></details><details class="faq-item" data-faq-id="medical" data-cat="Student's Pass"><summary><span class="cat">Student's Pass</span><span>Do I need a medical exam or interview?</span><span class="pm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>ICA may ask for a medical examination report, depending on your case, and you complete formalities in Singapore after arrival. ICA's published Student's Pass steps don't include an interview; if ICA or your institution asks for anything extra, your counsellor will tell you and we prepare you for it before you fly.</p></div></details><details class="faq-item" data-faq-id="apply-from-uae" data-cat="Student's Pass"><summary><span class="cat">Student's Pass</span><span>I live in the UAE. Can I apply from there?</span><span class="pm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>Yes. The Student's Pass application is made online after your institution registers you in SOLAR, and ICA usually decides within 1 week, or 2 weeks if you also need an entry visa (<a href="https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning" target="_blank" rel="noopener">ICA</a>, checked October 2026). So the steps are the same whether you live in India or the UAE.</p><p>Whether you need that visa, and which documents ICA asks for as a UAE resident, your counsellor will confirm. You can also visit our Dubai office (Tutee Connect LLC FZ, Meydan Grandstand) or call <a href="tel:+971553799068">+971 55 379 9068</a>.</p></div></details><details class="faq-item" data-faq-id="tuition-grant" data-cat="Money"><summary><span class="cat">Money</span><span>What is the Tuition Grant, and what's the catch?</span><span class="pm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>It's a Singapore government grant, open to international students, that lowers tuition on selected full-time diploma and undergraduate courses at the autonomous universities and polytechnics. In return you sign a bond to work for a Singapore-registered employer for three years after graduating (<a href="https://www.moe.gov.sg/financial-matters/tuition-grant-scheme" target="_blank" rel="noopener">MOE</a>, checked November 2026).</p><p>MOE offers it only on selected full-time diploma and undergraduate courses, so most Master's and MBA students won't qualify, and not every undergraduate course does either. Check with your counsellor before counting on it; your advisor shows you exact fees with and without the grant for your course.</p></div></details><details class="faq-item" data-faq-id="cost" data-cat="Money"><summary><span class="cat">Money</span><span>How much does it cost to study in Singapore from India?</span><span class="pm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>It depends on your course, your housing and your lifestyle, and fees are revised every year, so we don't publish figures that go out of date. The main parts of your budget are:</p><ul><li>Tuition, set by your institution, and lower on courses that carry the <a href="https://www.moe.gov.sg/financial-matters/tuition-grant-scheme" target="_blank" rel="noopener">MOE Tuition Grant</a></li><li>Student's Pass fees: a processing fee when you apply and an issuance fee when the Pass is issued (<a href="https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/student-s-pass/student's-pass-application-renewal/institutes-of-higher-learning" target="_blank" rel="noopener">ICA</a>, checked October 2026)</li><li>Housing, food, transport and day-to-day living costs</li><li>Flights and settling-in costs</li></ul><p>In your free consultation, a counsellor builds a personal budget for you in INR or AED, covering tuition, housing, living costs and how to fund them.</p></div></details><details class="faq-item" data-faq-id="loan" data-cat="Money"><summary><span class="cat">Money</span><span>Can I get an education loan?</span><span class="pm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>Yes. Through our banking partners we arrange collateral and non-collateral education loans covering tuition, accommodation and living costs. We'll show you the repayment plan before you sign.</p></div></details><details class="faq-item" data-faq-id="part-time" data-cat="Work and after"><summary><span class="cat">Work and after</span><span>Can I work part-time while I study?</span><span class="pm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>Only at institutions on the <a href="https://www.mom.gov.sg/passes-and-permits/work-pass-exemption-for-foreign-students" target="_blank" rel="noopener">Ministry of Manpower's approved list</a>, which includes NUS, NTU, SMU and the polytechnics. There you can work up to 16 hours a week in term and without a limit in official vacations. Most private institutions are not on the list, and exchange students can't work (checked October 2026).</p></div></details><details class="faq-item" data-faq-id="post-study" data-cat="Work and after"><summary><span class="cat">Work and after</span><span>Is there a post-study work visa in Singapore?</span><span class="pm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>No, Singapore has no dedicated post-study work visa. Graduates of an Institute of Higher Learning can apply for a one-year, non-renewable Long-Term Visit Pass to look for work, but can't work on it (<a href="https://www.ica.gov.sg/information-and-e-services/long-term-visit-and-study/long-term-visit-pass/long-term-visit-pass-application-renewal/graduate-from-an-institute-of-higher-learning-seeking-employment-in-singapore" target="_blank" rel="noopener">ICA</a>). Once hired, you move to an Employment Pass.</p><p>The Employment Pass needs a qualifying salary and 40 points on MOM's COMPASS framework (<a href="https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility" target="_blank" rel="noopener">MOM</a>, checked October 2026). The salary criteria rise on 1 January 2027, and we'll walk you through the current figures for your field.</p></div></details><details class="faq-item" data-faq-id="family" data-cat="Work and after"><summary><span class="cat">Work and after</span><span>Can my family join me?</span><span class="pm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>Not on a Student's Pass. Once you hold an Employment Pass or S Pass, your spouse and children under 21 can join on a Dependant's Pass if you meet the salary criteria. Parents can come on a Long-Term Visit Pass at a higher salary level. The rules are set by <a href="https://www.mom.gov.sg/passes-and-permits/dependants-pass" target="_blank" rel="noopener">MOM</a>, and we check your family's eligibility against them in your consultation.</p></div></details></div>
     <div class="faq-more"><button type="button" id="faqMore">Show all 14 questions</button></div>
     <div class="help-band">
       <span class="n"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg></span>
@@ -440,7 +636,7 @@
         <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Your personal cost and funding plan</li>
       </ul>
       <p class="enq-alt">Prefer to chat? WhatsApp us on <a href="https://wa.me/917358364959" target="_blank" rel="noopener" style="white-space:nowrap">+91 73583 64959</a>. In the UAE, call our Dubai office on <a href="tel:+971553799068" style="white-space:nowrap">+971 55 379 9068</a>.</p>
-      <p class="enq-alt">Chennai: 1st Floor, ALA Corner Complex, Virugambakkam, Chennai, Tamil Nadu<br>Dubai: Tutee Connect LLC FZ, Meydan Grandstand, Dubai, UAE</p>
+      <p class="enq-alt" id="offices"><span style="display:block" data-office="chennai">Chennai: 1st Floor, ALA Corner Complex, Virugambakkam, Chennai, Tamil Nadu</span><span style="display:block" data-office="dubai">Dubai: Tutee Connect LLC FZ, Meydan Grandstand, Dubai, UAE</span></p>
     </div>
     <div class="pass-col"><div class="pass-wrap"><div class="pass" id="ticket">
       <div class="pass-head">
@@ -472,6 +668,12 @@
           <input type="hidden" name="destination" id="f-dest" value="General Singapore Inquiry">
           <input type="hidden" name="origin_city" id="f-origin-h" value="India">
           <input type="hidden" name="cta_source" value="direct">
+<input type="hidden" name="campaign_market" value="">
+<input type="hidden" name="campaign_level" value="">
+<input type="hidden" name="campaign_interest" value="">
+<input type="hidden" name="selected_level" value="">
+<input type="hidden" name="effective_level" value="">
+<input type="hidden" name="effective_interest" value="">
           <input class="hp" type="checkbox" name="botcheck" id="f-bot" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="pf full" data-f="name"><label for="f-name">Full name <abbr class="req" title="required">*</abbr></label><input id="f-name" name="name" autocomplete="name" placeholder="As on your passport" maxlength="120" required><span class="err" id="e-name"></span></div>
           <div class="pf" data-f="phone_number"><label for="f-phone">Phone <abbr class="req" title="required">*</abbr></label><div class="phone"><select id="f-cc" name="country_code" aria-label="Country code"><option value="+91">+91</option><option value="+971">+971</option><option value="+974">+974</option><option value="+968">+968</option><option value="+966">+966</option><option value="+965">+965</option><option value="+973">+973</option><option value="+94">+94</option><option value="+977">+977</option><option value="+880">+880</option><option value="+960">+960</option><option value="+60">+60</option><option value="+62">+62</option><option value="+63">+63</option><option value="+84">+84</option><option value="+44">+44</option><option value="+254">+254</option><option value="+234">+234</option><option value="+65">+65</option><option value="+1">+1</option><option value="+61">+61</option></select><input id="f-phone" name="phone_number" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="9876543210" maxlength="15" required></div><span class="err" id="e-phone_number"></span></div>
@@ -530,7 +732,7 @@
   </div>
 </footer>
 <dialog class="lb" id="famLb" aria-label="Photo viewer"><figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure><button type="button" class="lb-x" id="lbX" aria-label="Close">×</button><button type="button" class="lb-nav prev" id="lbPrev" aria-label="Previous photo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="lb-nav next" id="lbNext" aria-label="Next photo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button><span class="lb-n" id="lbN"></span></dialog>
-<script src="assets/js/sg-landing.js?v=jh23" defer></script>
+<script src="assets/js/sg-landing.js?v=jh24" defer></script>
 <script src="assets/js/sg-pathway.js?v=10" defer></script>
 <script src="assets/js/sg-bgfx.js?v=5" defer></script>
 <script src="assets/js/sg-mobile.js?v=5" defer></script>

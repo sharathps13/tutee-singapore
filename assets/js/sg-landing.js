@@ -268,7 +268,9 @@ window.__ORIGINS={"IN": {"name": "India", "dial": "+91"}, "MAA": {"name": "Chenn
     fetch('/api/enquiry',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
       .then(function(r){return r.json().catch(function(){return {success:false};});})
       .then(function(res){if(res&&res.success){try{localStorage.setItem(LEAD_DONE_KEY,JSON.stringify(d));}catch(err){}showLeadDone(d,true);
-          track('generate_lead',{form_location:data.form_location||'Consultation form',lead_id:res.lead_id||''});}
+          var lp={form_location:data.form_location||'Consultation form',lead_id:res.lead_id||''},pa=window.tcP?window.tcP.attr():{};
+          for(var pk in pa){if(pa[pk])lp[pk]=pa[pk];}
+          track('generate_lead',lp);}
         else{box.textContent=(res&&res.message)||'We couldn’t send that just now. Try again, or WhatsApp us on +91 73583 64959.';box.hidden=false;}})
       .catch(function(){box.textContent='Your connection dropped before we got your details. Check it and try again, or WhatsApp us on +91 73583 64959.';box.hidden=false;})
       .then(function(){btn.disabled=false;btn.innerHTML=btnHTML;});
