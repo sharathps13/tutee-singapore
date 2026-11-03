@@ -335,19 +335,19 @@ window.__ORIGINS={"IN": {"name": "India", "dial": "+91"}, "MAA": {"name": "Chenn
   }
 
   /* progress track under the nav bar, with a plane that flies along it */
-  var track=document.createElement('div');track.className='nav-track';
-  track.innerHTML='<i class="nav-fill" aria-hidden="true"></i><span class="nav-plane" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span>';
+  var navTrack=document.createElement('div');navTrack.className='nav-track';
+  navTrack.innerHTML='<i class="nav-fill" aria-hidden="true"></i><span class="nav-plane" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span>';
   /* laptops and up: a vertical flight path down the left edge; phones: a thin line under the menu */
   var vertMQ={matches:false},vert=false; /* track sits under the nav bar on every screen */
-  function mount(){vert=vertMQ.matches;track.classList.toggle('side',vert);(vert?document.body:nav).appendChild(track);fill.style.transform='';plane.style.transform='';stops&&stops.forEach(function(s){s.b.style.left='';s.b.style.top='';});}
-  var fill=$('.nav-fill',track),plane=$('.nav-plane',track),trackW=0,stops=null;
-  var docH=1;function measure(){trackW=vert?Math.max(0,track.clientHeight):Math.max(0,track.clientWidth-36-20);docH=Math.max(1,doc.scrollHeight-window.innerHeight);}
+  function mount(){vert=vertMQ.matches;navTrack.classList.toggle('side',vert);(vert?document.body:nav).appendChild(navTrack);fill.style.transform='';plane.style.transform='';stops&&stops.forEach(function(s){s.b.style.left='';s.b.style.top='';});}
+  var fill=$('.nav-fill',navTrack),plane=$('.nav-plane',navTrack),trackW=0,stops=null;
+  var docH=1;function measure(){trackW=vert?Math.max(0,navTrack.clientHeight):Math.max(0,navTrack.clientWidth-36-20);docH=Math.max(1,doc.scrollHeight-window.innerHeight);}
   later(measure);later(function(){req();});
   /* stops on the flight path: one per section, click to jump, hover for its name */
   var STOPS=[['why','Why Singapore'],['how','How it works'],['services','What we do'],['universities','Universities'],['costs','Funding'],['pathway','Pathway'],['family','Family'],['stories','Student stories'],['faq','FAQ'],['enquire','Free consultation']];
   stops=STOPS.map(function(s,i){var el=document.getElementById(s[0]);if(!el)return null;
     var b=document.createElement('button');b.type='button';b.className='nav-stop'+(i===STOPS.length-1?' last':'');b.setAttribute('aria-label','Go to '+s[1]);
-    b.innerHTML='<span class="tip">'+s[1]+'</span>';track.appendChild(b);
+    b.innerHTML='<span class="tip">'+s[1]+'</span>';navTrack.appendChild(b);
     b.addEventListener('click',function(){jumpTo(el,false);});
     return {el:el,b:b,p:0};}).filter(Boolean);
   mount();if(false)vertMQ.addEventListener('change',function(){mount();measure();placeStops();req();});
