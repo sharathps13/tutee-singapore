@@ -6,11 +6,20 @@
 (function(){
   var form=document.getElementById('enq');if(!form)return;
   var engaged=false,shown=false,modal=null;
-  function live(){return engaged&&document.body.contains(form);}   /* the form is replaced by the confirmation once sent */
+  function live(){return engaged&&document.body.contains(form)&&!form.hidden;}   /* once sent, sg-landing.js hides the form and shows the confirmation, so nothing is left to lose */
   function engage(){engaged=true;}
   form.addEventListener('focusin',engage);form.addEventListener('input',engage);form.addEventListener('pointerdown',engage);
 
-  window.addEventListener('beforeunload',function(e){if(!live())return;e.preventDefault();e.returnValue='';return '';});
+  /* a click on a link to the institutions page is a chosen move within the site, not leaving: no "Leave site?" check
+     for it (the shortlist carries over to that page). The pass expires after a few seconds in case the navigation
+     does not happen (a modifier-click opening a new tab, say). */
+  var passUntil=0;
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a)return;
+    var u;try{u=new URL(a.getAttribute('href'),location.href);}catch(err){return;}
+    if(/\/institutions(\.html)?$/.test(u.pathname))passUntil=Date.now()+4000;
+  },true);
+  window.addEventListener('beforeunload',function(e){if(!live()||Date.now()<passUntil)return;e.preventDefault();e.returnValue='';return '';});
 
   var css='.lv-wrap{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:16px;background:rgba(5,40,42,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .25s ease}'
     +'.lv-wrap.on{opacity:1}.lv-card{position:relative;width:min(440px,100%);border-radius:22px;overflow:hidden;background:#fff;color:#0F2930;box-shadow:0 30px 80px rgba(0,0,0,.35);transform:translateY(16px) scale(.97);transition:transform .35s cubic-bezier(.16,1,.3,1);font-family:inherit;text-align:center}'

@@ -57,7 +57,8 @@ window.__ORIGINS={"IN": {"name": "India", "dial": "+91"}, "MAA": {"name": "Chenn
   function jumpTo(t,focusForm,instant){
     /* render every section first so nothing above the target can change height mid-scroll */
     $$('main > section, footer').forEach(function(sec){sec.classList.add('cv-on');});
-    var off=(nav?nav.getBoundingClientRect().bottom:80)+12;
+    /* under the navigation bar; on a short window the bar steps aside and the link lands 12px from the top (sg-fit.js) */
+    var off=window.tcNavOffset?window.tcNavOffset():((nav?nav.getBoundingClientRect().bottom:80)+12);
     /* layout position (ignores entrance-animation transforms, which would otherwise shift the landing spot) */
     function docTop(el){var y=0;while(el){y+=el.offsetTop;el=el.offsetParent;}return y;}
     function target(){return Math.max(0,docTop(t)-off);}
@@ -184,7 +185,7 @@ window.__ORIGINS={"IN": {"name": "India", "dial": "+91"}, "MAA": {"name": "Chenn
   function notch(){var t=passEl.querySelectorAll('.pass-tear');if(t[0])passEl.style.setProperty('--t1',(t[0].offsetTop+1)+'px');if(t[1]&&t[0]){var a=t[0].offsetTop+1,b=t[1].offsetTop+1,m=Math.round((a+b)/2);passEl.style.setProperty('--tm',m+'px');passEl.style.setProperty('--t2b',(b-m)+'px');}}
   if(window.ResizeObserver)new ResizeObserver(function(){requestAnimationFrame(notch);}).observe(passEl);
   $('#f-name').addEventListener('input',function(e){$('#s-name').textContent=e.target.value.trim()||'Future student';drawBarcode();});
-  $('#f-level').addEventListener('change',function(e){$('#s-class').textContent=(e.target.value||'Not sure yet').replace(' degree','').replace(' or polytechnic','');});
+  if($('#f-level'))$('#f-level').addEventListener('change',function(e){$('#s-class').textContent=(e.target.value||'Not sure yet').replace(' degree','').replace(' or polytechnic','');});
   $('#f-slot').addEventListener('change',function(e){$('#s-slot').textContent=e.target.value?e.target.value.replace(/\s*\(.*\)/,''):'Your chosen slot';});
   oSel.addEventListener('change',function(){setOrigin(oSel.value,true);});
   setOrigin(TZ[tz]||FALLBACK,false);
@@ -200,8 +201,7 @@ window.__ORIGINS={"IN": {"name": "India", "dial": "+91"}, "MAA": {"name": "Chenn
     phone_number:function(f){var d=f.phone_number.value.replace(/\D/g,'');if(!d)return 'Please enter your phone number.';
       if(f.country_code.value==='+91')return /^[6-9]\d{9}$/.test(d)?'':'Indian mobile numbers have 10 digits and start with 6, 7, 8 or 9.';
       return /^\d{7,15}$/.test(d)?'':'Phone numbers have 7 to 15 digits.';},
-    state:function(f){return f.state.value?'':'Please choose where you live.';},
-    study_level:function(f){return f.study_level.value?'':'Choose what you’re aiming for.';}
+    state:function(f){return f.state.value?'':'Please choose where you live.';}
   };
   function setErr(f,msg){var el=form.querySelector('[data-f="'+f+'"]'),inp=form.elements[f],dd=el.querySelector('.dd-btn');
     el.classList.toggle('bad',!!msg);el.classList.toggle('good',!msg&&!!String(inp.value).trim());$('#e-'+f).textContent=msg||'';
@@ -354,7 +354,9 @@ window.__ORIGINS={"IN": {"name": "India", "dial": "+91"}, "MAA": {"name": "Chenn
     return {el:el,b:b,p:0};}).filter(Boolean);
   mount();if(false)vertMQ.addEventListener('change',function(){mount();measure();placeStops();req();});
   function placeStops(){var h=doc.scrollHeight-window.innerHeight,off=parseFloat(getComputedStyle(doc).scrollPaddingTop)||96;
-    stops.forEach(function(s){var top=s.el.getBoundingClientRect().top+window.scrollY-off;s.p=h>0?Math.min(1,Math.max(0,top/h)):0;if(vert)s.b.style.top=(s.p*trackW).toFixed(1)+'px';else s.b.style.left=(28+s.p*trackW).toFixed(1)+'px';});}
+    /* a section hidden on the page (the placeholder stories under html.tc-live) has no box, so its top read 0 and its dot
+       landed wherever the page happened to be scrolled: it gets no dot, and is never "passed" (Phase 13) */
+    stops.forEach(function(s){var gone=!s.el.getClientRects().length;s.b.style.display=gone?'none':'';if(gone){s.p=2;return;}var top=s.el.getBoundingClientRect().top+window.scrollY-off;s.p=h>0?Math.min(1,Math.max(0,top/h)):0;if(vert)s.b.style.top=(s.p*trackW).toFixed(1)+'px';else s.b.style.left=(28+s.p*trackW).toFixed(1)+'px';});}
   /* batch pre-render: after the first screen is up, lay out the off-screen sections one at a time in idle
      moments, so scrolling into them later costs nothing (instead of laying them out mid-scroll) */
   var cn=navigator.connection||{},eagerImgs=!cn.saveData&&(!cn.effectiveType||cn.effectiveType==='4g')&&!(window.matchMedia&&matchMedia('(max-width: 760px)').matches);
@@ -524,7 +526,9 @@ window.__ORIGINS={"IN": {"name": "India", "dial": "+91"}, "MAA": {"name": "Chenn
     var cur=0,T=5500,timer=0,auto=!reduce,vis=false,hover=false;
     sec.style.setProperty('--jr-t',T+'ms');
     function place(){if(!plane||!plane.offsetParent)return;var m=$('.jr-map'),r=m.getBoundingClientRect(),d=stops[cur].querySelector('.jr-dot').getBoundingClientRect();
-      plane.style.transform='translate3d('+(d.left+d.width/2-r.left).toFixed(1)+'px,0,0)';}
+      var z=window.tcZoomOf?window.tcZoomOf(m):1;
+      /* screen pixels to CSS pixels inside a section scaled to fit the screen (assets/js/sg-fit.js) */
+      plane.style.transform='translate3d('+((d.left+d.width/2-r.left)/z).toFixed(1)+'px,0,0)';}
     function go(i,user){i=(i+stops.length)%stops.length;var prev=cur;cur=i;
       stops.forEach(function(b,k){var on=k===i;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;b.classList.toggle('passed',k<i);});
       panels.forEach(function(p,k){if(k===i){p.hidden=false;p.classList.remove('in');void p.offsetWidth;p.classList.add('in');}else p.hidden=true;});
@@ -573,7 +577,7 @@ window.__ORIGINS={"IN": {"name": "India", "dial": "+91"}, "MAA": {"name": "Chenn
   /* cursor spotlight */
   $$('.why-card, .fund:not(.feature), .type:not(.dark), .v-card, .tl .card').forEach(function(el){
     el.classList.add('spot');
-    el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px');});
+    el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect(),z=window.tcZoomOf?window.tcZoomOf(el):1;el.style.setProperty('--mx',((e.clientX-r.left)/z)+'px');el.style.setProperty('--my',((e.clientY-r.top)/z)+'px');});
   });
   /* 3D tilt on university cards */
   $$('.uni-card').forEach(function(card){
@@ -630,4 +634,22 @@ window.__ORIGINS={"IN": {"name": "India", "dial": "+91"}, "MAA": {"name": "Chenn
     if(slow>=2){doc.classList.add('lite');return;}
     if(runs<3)setTimeout(sample,2500);}
   function start(){setTimeout(sample,2000);}
-  if(document.readyState==='complete')start();else addEventListener('load',start);})();
+  if(document.readyState==='complete')start();else addEventListener('load',start);
+  /* and while the visitor scrolls: the idle check above cannot see a device that stutters only when the page moves.
+     Frames are collected during scrolling only and, once there are 240, judged against 60 fps, not against the screen's own
+     rate (a 120 Hz laptop drawing a steady 60 fps is fine): if the median frame takes over 25 ms (under 40 fps), or
+     a quarter of them over 50 ms, the device goes lite. */
+  var sf=[],sLast=0,sOn=false,sDone=false;
+  function sTick(t){if(sDone)return;if(sLast){var d=t-sLast;if(d<250)sf.push(d);}sLast=t;
+    if(performance.now()-(window.__lastScroll||0)>160){sOn=false;sLast=0;if(sf.length>=240)sJudge();return;}
+    requestAnimationFrame(sTick);}
+  function sJudge(){sDone=true;removeEventListener('scroll',sGo);var a=sf.slice().sort(function(x,y){return x-y;});
+    if(a[a.length>>1]>25||a[Math.floor(a.length*.75)]>50)doc.classList.add('lite');}
+  function sGo(){if(sOn||sDone||document.hidden||doc.classList.contains('lite'))return;sOn=true;sLast=0;requestAnimationFrame(sTick);}
+  addEventListener('scroll',sGo,{passive:true});})();
+/* Tutee AI (assets/js/sg-tutee-ai.js, 70 KB) is not needed for the first screen: it is fetched once the page has
+   loaded and the browser is idle, so it never competes with the page's own start. It adds its button itself. */
+(function(){if(!document.getElementById('home')||document.querySelector('script[src*="sg-tutee-ai.js"]'))return;
+  function add(){var s=document.createElement('script');s.src='assets/js/sg-tutee-ai.js?v=18';s.async=true;document.body.appendChild(s);}
+  function go(){(window.requestIdleCallback||function(f){setTimeout(f,1200);})(add,{timeout:3000});}
+  if(document.readyState==='complete')go();else addEventListener('load',go);})();

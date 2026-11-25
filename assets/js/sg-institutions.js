@@ -1,6 +1,6 @@
 
 (function(){
-  var D=JSON.parse(document.getElementById('data').textContent),doc=document.documentElement,HOME='/';
+  var D=JSON.parse(document.getElementById('data').textContent),doc=document.documentElement,HOME='index.html';
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   var LABEL={'Autonomous University':'Public university','Polytechnic':'Polytechnic','ITE':'ITE','Offshore Campus':'Offshore campus','Arts Institution':'Arts institution','Higher Education':'Private (degree)','Vocational':'Private (diploma)'};
   var INFO={
@@ -102,7 +102,7 @@ var HEART='<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><p
     qf.classList.remove('tight','tighter','tightest','tiniest','scrolls');fit();
     var short=f?f[0]:null;
     document.getElementById('qf-a').innerHTML='<button type="button" class="btn sl-btn" data-n="'+esc(u.n)+'" data-s="'+esc(short||mono(u))+'" aria-pressed="false">'+HEART+'<span class="a">Add to shortlist</span><span class="r">Shortlisted</span></button>'+
-      '<a class="btn pri" href="'+HOME+'#enquire">'+(short?'Ask about '+esc(short):'Ask an advisor')+'</a>';paintHearts();
+      '<a class="btn pri qf-ask" href="'+HOME+'#enquire" data-ask="'+esc(u.n)+'">Ask Tutee AI about '+esc(short||u.aka||mono(u))+'</a>';paintHearts();
     document.getElementById('qf-p').disabled=pos<=0;document.getElementById('qf-n').disabled=pos>=ctx.length-1;
     document.getElementById('qf-b').scrollTop=0;
   }
@@ -114,6 +114,10 @@ var HEART='<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><p
   function closeQF(){qf.close?qf.close():qf.removeAttribute('open');}
   qf.addEventListener('close',function(){doc.classList.remove('qf-lock');if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});});
   document.getElementById('qf-x').addEventListener('click',closeQF);
+  /* "Ask Tutee AI about ...": the chat (sg-tutee-ai.js) opens over this page with the question asked; without it
+     (script blocked or not loaded yet) the link goes to the free-call form on the home page */
+  document.getElementById('qf-a').addEventListener('click',function(e){var a=e.target.closest('.qf-ask');if(!a||!window.TuteeAI||!window.TuteeAI.ask)return;
+    e.preventDefault();closeQF();window.TuteeAI.ask('Tell me about '+a.getAttribute('data-ask'));});
   qf.addEventListener('click',function(e){if(e.target===qf)closeQF();});
   document.getElementById('qf-p').addEventListener('click',function(){if(pos>0){pos--;fill(ctx[pos]);}});
   document.getElementById('qf-n').addEventListener('click',function(){if(pos<ctx.length-1){pos++;fill(ctx[pos]);}});

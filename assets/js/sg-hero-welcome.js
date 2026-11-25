@@ -47,7 +47,10 @@
     v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;
     v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.preload='auto';
     v.addEventListener('playing',function(){v.classList.add('on');});
-    v.src=el.getAttribute('data-video')+'-'+(small?'1280':'1920')+'.mp4';
+    /* the 1920 file (5.3 MB) only where the picture is drawn wider than 1280 device pixels; a 1366 or 1920 laptop
+       draws it about 700-1000 px wide, so the 1280 file (3.1 MB) is just as sharp there */
+    var pw=el.getBoundingClientRect().width*(window.devicePixelRatio||1);
+    v.src=el.getAttribute('data-video')+'-'+(small||(pw>0&&pw<=1400)?'1280':'1920')+'.mp4';
     el.appendChild(v);return v;
   }
   function play(v){if(!v||!visible||hidden)return;var p=v.play();if(p&&p.catch)p.catch(function(){});}
@@ -117,6 +120,8 @@
     var sel=document.getElementById('f-level');
     /* not bubbling: the form's own listeners update, but analytics.js does not count a chip tap as starting the form */
     if(sel){sel.value=lv;try{sel.dispatchEvent(new Event('change'));}catch(e){}}
+    /* the enquiry pass has no level field (the leads sheet does not collect one): its "Class" box follows the chip */
+    var sc=document.getElementById('s-class');if(sc&&!sel)sc.textContent=on?(b.getAttribute('data-short')||lv):'Not sure yet';
     if(go&&!reduce){go.classList.remove('pop');void go.offsetWidth;go.classList.add('pop');}
   });});
 })();

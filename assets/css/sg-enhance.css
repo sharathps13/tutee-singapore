@@ -34,7 +34,7 @@ html:not([data-mode="dark"]) .pw-track b.on{background:#D69A1E;border-color:#D69
 html:not([data-mode="dark"]) .pw-scrub input::-webkit-slider-thumb{border-color:#D69A1E;box-shadow:0 6px 16px -6px rgba(15,41,48,.5)}
 html:not([data-mode="dark"]) .pw-scrub input::-moz-range-thumb{border-color:#D69A1E}
 html:not([data-mode="dark"]) .pw-scrub::before{border-color:rgba(214,154,30,.7)}
-html:not([data-mode="dark"]) .pw-stops button{color:#5B6E72}
+html:not([data-mode="dark"]) .pw-stops button{color:var(--muted)}
 html:not([data-mode="dark"]) .pw-stops button:hover{color:#0F2930}
 html:not([data-mode="dark"]) .pw-stops button[aria-pressed="true"]{color:#fff;background:#0F3E48}
 html:not([data-mode="dark"]) .pw-stops button:focus-visible{outline-color:#0F3E48}
@@ -157,16 +157,3 @@ html body .f-brand .logo-card img,html[data-mode] body .f-brand .logo-card img{h
 /* enquiry form: the consent line under "Reserve my free call", inside the pass so the card stays one piece */
 #enq .pass-consent{font-size:12.5px;line-height:1.5;color:#5B6E72;margin:-4px 0 0}
 #enq .pass-consent a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px}
-
-/* guide sections (#admissions, #students-pass, #fit): the universities section's .type cards, with a short checklist and a sources line */
-.guide .types{margin-top:22px}
-.guide .type h3{font-size:19px;line-height:1.3;margin:0}
-.guide .type ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14.5px;line-height:1.5;color:var(--muted)}
-.guide .type li{display:flex;gap:10px;align-items:flex-start}
-.guide .type li svg{flex:none;width:18px;height:18px;margin-top:2px;color:var(--icon)}
-.guide .type.dark li svg{color:var(--accent-text)}
-.guide .types.fit{grid-template-columns:repeat(2,minmax(0,1fr))}
-.guide .help-band h3{font-size:18px;margin:0 0 4px}
-.guide-src{margin-top:18px;font-size:13px;line-height:1.55;color:var(--soft)}
-.guide-src a{color:inherit;text-decoration:underline;text-underline-offset:2px}
-@media (max-width:560px){.guide .types.fit{grid-template-columns:minmax(0,1fr)}}

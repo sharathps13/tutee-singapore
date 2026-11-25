@@ -14,7 +14,9 @@
    them to the Singapore Leads sheet and emails the team. "cancel" stops it at any point.
    The button is added once the page has loaded; the chat window is only built the first time it is opened. */
 (function(){
-  if(!document.getElementById('home'))return;
+  /* the home page, and the institutions page (where it answers about the institutions and the topics below; the home
+     page's sections are not there to search) */
+  if(!document.getElementById('home')&&!document.getElementById('qf'))return;
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* the round Tutee Connect mark, sharp at every screen density (assets/img/brand, made from the master logo) */
   var ICON='assets/img/brand/tc-icon-48.webp',ICONS='assets/img/brand/tc-icon-48.webp 1x, assets/img/brand/tc-icon-96.webp 2x, assets/img/brand/tc-icon-144.webp 3x, assets/img/brand/tc-icon-192.webp 4x';
@@ -47,7 +49,7 @@
     {id:'unis',k:['university','universities','college','colleges','ranking','rank','best','top','institution','institutions','polytechnic','private','shortlist'],a:[
       'Singapore\'s top four by the EduRank 2026 ranking are **NUS, NTU, SMU and SUTD**. NUS is **#10** and NTU **#12** in the world in the QS 2027 rankings. There are **126 institutions** that can host a Student\'s Pass, including polytechnics, offshore campuses and EduTrust-certified private institutions.',
       '**NUS** (#10 in the world, QS 2027) and **NTU** (#12) lead, with SMU and SUTD close behind. Beyond them are the polytechnics, offshore campuses and EduTrust-certified private institutions: **126** in all that can host a Student\'s Pass.'],
-      l:['/institutions','Browse all 126 institutions'],s:['Tell me about NUS','Which institutions teach nursing?','List the polytechnics']},
+      l:['institutions.html','Browse all 126 institutions'],s:['Tell me about NUS','Which institutions teach nursing?','List the polytechnics']},
     {id:'apply',k:['need','requirements','require','documents','apply','application','eligibility','eligible','admission','admissions','transcripts','sop','gmat'],a:[
       'Most universities ask for:\n- A valid passport and your academic transcripts\n- An English test score (IELTS, TOEFL or PTE Academic)\n- A statement of purpose and references\nSome postgraduate courses, MBAs especially, also ask for a GMAT and work experience.',
       'You\'ll usually need your passport, transcripts, an IELTS, TOEFL or PTE score, a statement of purpose and references. MBAs often add a GMAT and work experience. We check every document line by line before you submit.'],
@@ -87,16 +89,16 @@
       'Part-time work is allowed only at MOM-approved institutions such as NUS, NTU, SMU and the polytechnics: up to 16 hours a week in term and unlimited in the official vacations. Exchange students can\'t work.'],
       s:['What happens after I graduate?']},
     {id:'after',k:['after','graduate','graduation','post','employment','ep','compass','pr','permanent','residence','settle','stay','ltvp'],a:[
-      'Singapore has no dedicated post-study work visa. The usual route:\n- **Long-Term Visit Pass** to look for work (you can\'t work on it)\n- **Employment Pass** once hired: a qualifying salary and 40 points on MOM\'s COMPASS framework\n- **Permanent Residence** can come later',
-      'The usual path is Student\'s Pass, then a Long-Term Visit Pass to job-hunt, then an Employment Pass (a qualifying salary and 40 COMPASS points), and Permanent Residence once you\'re established. Try the slider in Your pathway to see what each pass allows.'],
+      'Singapore has no dedicated post-study work visa. The usual route:\n- **Long-Term Visit Pass** to look for work, for graduates of institutions on ICA\'s list (to work you need a work pass)\n- **Employment Pass** once hired: a qualifying salary and 40 points on MOM\'s COMPASS framework\n- **Permanent Residence**: you may be able to apply later; ICA decides every application',
+      'The usual path is Student\'s Pass, then a Long-Term Visit Pass to job-hunt (for graduates of institutions on ICA\'s list), then an Employment Pass (a qualifying salary and 40 COMPASS points), and possibly a Permanent Residence application later, which ICA decides. Try the slider in Your pathway to see what each pass allows.'],
       l:['#pathway','Open Your pathway'],s:['Can my family join me?','Can I work while I study?']},
     {id:'family',k:['family','spouse','wife','husband','children','kids','parents','dependant','dependent'],a:[
       'Not on a Student\'s Pass. Once you hold an Employment Pass or S Pass, your spouse and children under 21 can join on a **Dependant\'s Pass** if you meet the salary criteria; parents can come on a Long-Term Visit Pass at a higher salary level.',
       'Family can visit but not stay while you study. On an Employment Pass or S Pass, a spouse and children under 21 can join on a Dependant\'s Pass, and parents on a Long-Term Visit Pass, subject to salary criteria.'],
       l:['#family','See family migration'],s:['What happens after I graduate?']},
     {id:'why',k:['why','safe','benefits','advantages','choose','worth','reasons'],a:[
-      'Singapore pairs globally ranked degrees (**NUS #10, NTU #12**, QS 2027) with short flights home, an English-speaking city, the MOE Tuition Grant and a clear route from Student\'s Pass to Employment Pass.',
-      'Top-ranked universities, teaching in English, a government tuition grant, and a short flight from home, plus a clear pathway from studying to working there.'],
+      'Singapore pairs globally ranked degrees (**NUS #10, NTU #12**, QS 2027) with short flights home, an English-speaking city, the MOE Tuition Grant on selected diploma and undergraduate courses, and a clear route from Student\'s Pass to Employment Pass.',
+      'Top-ranked universities, teaching in English, a government tuition grant on selected diploma and undergraduate courses, and a short flight from home, plus a clear pathway from studying to working there.'],
       l:['#why','See Why Singapore'],s:['Which universities can I apply to?']},
     {id:'contact',k:['contact','phone','whatsapp','email','advisor','consultation','book','reserve','appointment','free'],a:[
       'The first consultation is free. Reserve a call on the pass in Your free consultation and pick a time, say **request a callback** here, or message us on '+WA+'. In the UAE, call our Dubai office on **+971 55 379 9068**. You can also email info@tuteeconnect.com.',
@@ -105,7 +107,7 @@
     {id:'edutrust',k:['edutrust','cpe','certified','certification','accredited','accreditation'],a:[
       '**EduTrust** is the quality certification the Committee for Private Education gives private schools in Singapore. A private institution needs it to take international students on a Student\'s Pass, so every private college on our list has it: **EduTrust (4-year)**, **Provisional (1-year)** or **Star**, the highest.',
       'Private colleges in Singapore must hold **EduTrust** certification, from the Committee for Private Education, to enrol international students. On the institutions page each one shows its grade: 4-year, Provisional (1-year) or Star.'],
-      l:['/institutions','See each institution\'s status'],s:['Private colleges for business','Tell me about SIM']},
+      l:['institutions.html','See each institution\'s status'],s:['Private colleges for business','Tell me about SIM']},
     {id:'other',k:['usa','uk','canada','australia','zealand','ireland','germany','france','finland','poland','malaysia','uae','mauritius','abroad','countries','country'],a:[
       'Besides Singapore, Tutee Connect helps students with the USA, UK, Canada, Australia, New Zealand, Ireland, Germany, France, Finland, Poland, Malaysia, the UAE and Mauritius. Your advisor can compare them with Singapore for you.',
       'We also cover the USA, UK, Canada, Australia, New Zealand, Ireland, Germany, France, Finland, Poland, Malaysia, the UAE and Mauritius. Ask for a comparison in your free call.'],
@@ -213,7 +215,7 @@
     if(facet==='work')return u.b==='ICA-listed IHL'?'**'+u.short+'** is an Institute of Higher Learning. Part-time work (up to 16 hours a week in term) is allowed only at institutions on MOM\'s approved list, which includes NUS, NTU, SMU and the polytechnics; your advisor confirms it for '+u.short+'.':'**'+u.n+'** is a private institution ('+u.b+'). Most private institutions are **not** on MOM\'s list for part-time work, so plan your budget without it. Your advisor can confirm.';
     return '**'+u.n+'**'+(u.aka&&u.short!==u.n?' ('+u.short+')':'')+'\n- **Type:** '+tag+'\n'+(u.l?'- **Where:** '+u.l+(area?', '+area+' region':'')+'\n':'')+
       (u.p?'- **Known for:** '+u.p+'\n':'')+(u.qs?'- **Ranking:** '+qsRank(u)+' in the world (QS 2027)'+(u.sg?', #'+u.sg+' in Singapore':'')+'\n':'')+'- **Status:** '+u.b+'\n'+(u.w?'- [Official website]('+u.w+')\n':'')+
-      'Heart it on the [institutions page](/institutions) and it goes into your consultation pass.';
+      'Heart it on the [institutions page](institutions.html) and it goes into your consultation pass.';
   }
   function instCompare(a,b){return '**'+a.short+' vs '+b.short+':**\n'+[a,b].map(function(u){return '- **'+u.short+':** '+(u.t==='Higher Education'?'private institution':u.t.toLowerCase())+(u.l?' in '+u.l:'')+(u.qs?', QS '+qsRank(u):'')+(u.p?'; known for '+u.p.toLowerCase():'');}).join('\n')+
     '\nWhich fits better depends on your marks, course and budget, which an advisor maps on your [free call](#enquire).';}
@@ -223,7 +225,7 @@
     (b.b==='EduTrust Star (4-year)')-(a.b==='EduTrust Star (4-year)')||a.n.localeCompare(b.n);});}
   function instList(list,title,more){var n=list.length;if(!n)return null;
     var top=list.slice(0,6);
-    return title+' (**'+n+'** on this page'+(n>6?', the first six shown':'')+'):\n'+top.map(function(u){return '- '+instLine(u);}).join('\n')+(more||'\nSee them all, with filters, on the [institutions page](/institutions).');}
+    return title+' (**'+n+'** on this page'+(n>6?', the first six shown':'')+'):\n'+top.map(function(u){return '- '+instLine(u);}).join('\n')+(more||'\nSee them all, with filters, on the [institutions page](institutions.html).');}
 
   /* ---------- the page itself, for anything the topics don't cover: ranked with BM25 ---------- */
   var M=null;
@@ -240,9 +242,12 @@
     [].forEach.call(document.querySelectorAll('.jr-panel'),function(p){var h=p.querySelector('h3'),k=p.querySelector('.jr-kick'),t=p.querySelector('.jr-main > p');if(!h)return;
       var li=[].map.call(p.querySelectorAll('.jr-main li'),function(x){return x.textContent.trim();});
       add(h.textContent+' '+(k?k.textContent:'')+' step',(t?t.textContent:'')+' '+li.join(' '),'**'+h.textContent+'.** '+(t?t.textContent:'')+(li.length?'\n'+li.map(function(x){return '- '+x;}).join('\n'):''),'#how','See how it works','What happens at the '+h.textContent.toLowerCase()+' step?');});
-    [].forEach.call(document.querySelectorAll('main > section'),function(sec){if(!sec.id||sec.id==='faq'||sec.id==='how'||sec.id==='enquire')return;
-      var h=sec.querySelector('h2');[].forEach.call(sec.querySelectorAll('p, li, h3'),function(p){if(p.closest('.jr-panel,.sp-content,.faq-list'))return;var x=p.textContent.replace(/\s+/g,' ').trim();if(x.length<40||x.length>420)return;
-        add((h?h.textContent:'')+' '+(p.tagName==='H3'?x:''),x,x,'#'+sec.id,h?h.textContent.trim():'Show me on the page',null);});});
+    /* A block folded into another section (marked [data-section], with its own id) is read as a section of its own:
+       its H3 is its title and its H4s its subheadings, so its passages keep their titles and "show me" links; its host
+       skips it (nothing twice). The Phase 13 folds (#admissions, #students-pass, #fit) have since been removed */
+    [].forEach.call(document.querySelectorAll('main > section, main [data-section]'),function(sec){if(!sec.id||sec.id==='faq'||sec.id==='how'||sec.id==='enquire')return;
+      var fold=sec.hasAttribute('data-section'),h=sec.querySelector(fold?'h3':'h2'),sub=fold?'H4':'H3';[].forEach.call(sec.querySelectorAll(fold?'p, li, h4':'p, li, h3'),function(p){if(p.closest('.jr-panel,.sp-content,.faq-list'))return;if(!fold&&p.closest('[data-section]'))return;var x=p.textContent.replace(/\s+/g,' ').trim();if(x.length<40||x.length>420)return;
+        add((h?h.textContent:'')+' '+(p.tagName===sub?x:''),x,x,'#'+sec.id,h?h.textContent.trim():'Show me on the page',null);});});
     docs.forEach(function(x){x.t=toks(x.title).concat(toks(x.title),toks(x.body));x.tf={};x.t.forEach(function(t){x.tf[t]=(x.tf[t]||0)+1;});});
     var df={};docs.forEach(function(x){Object.keys(x.tf).forEach(function(t){df[t]=(df[t]||0)+1;});});
     var N=docs.length,avg=docs.reduce(function(a,x){return a+x.t.length;},0)/Math.max(1,N);
@@ -276,6 +281,43 @@
   // "How do I apply?" (to a university, not for a visa, loan or scholarship): how applying works here, then hand over
   var APPLY_Q = /\b(how (do|can|should|would|will) (i|we|one|students?) apply|how to apply|application process|admission process|applying (to|for) (a |an |the )?(universit\w*|unis?|college\w*|courses?|programm?e?s?|admissions?)|apply (to|for) (a |an |the )?(universit\w*|unis?|college\w*|courses?|programm?e?s?|admissions?))\b/;
   function asksHowToApply(q) { return APPLY_Q.test(q) && !/\b(visa|pass|permit|stamp|loans?|scholarships?|bursar\w*|grants?|jobs?|work)\b/.test(q); }
+  // "Can you guarantee…?" / "Will I definitely…?": no one can promise these outcomes, so the answer says so plainly
+  // before any topic answer (a topic answer that opens "Yes." would read as a promise).
+  function guaranteeReply(text) {
+    var s = String(text || '').toLowerCase();
+    if (!/\b(guarantee[ds]?|guaranteeing|assured?|promise[ds]?)\b|100 ?%|\b(definitely|surely|certainly)\s+(get|be|receive|land|obtain|secure|win)\b|\bfor sure\b/.test(s)) return null;
+    var topics = [
+      [/\b(settle\w*|pr|permanent(ly)?|citizenship|long.term resid\w*)\b/, 'settlement or permanent residence', 'Permanent Residence is decided by ICA, which assesses every application.'],
+      [/\b(scholarships?|bursar(y|ies)|grants?|stipends?)\b/, 'a scholarship', 'Scholarships are awarded by universities and funding bodies, usually in competition with other applicants.'],
+      [/\b(jobs?|employment|employed|placements?|hired|career)\b/, 'a job', 'Jobs depend on employers, your skills and the job market; we help with your CV and job search.'],
+      [/\b(admissions?|admit\w*|offers?|get into|accepted|acceptance|seats?|a place)\b/, 'admission', 'Each institution decides who it admits.'],
+      [/\b(loans?)\b/, 'a loan', 'Each lender makes its own decision on a loan.'],
+      [/\b(visas?|pass(es)?|permits?|approv\w*|refus\w*)\b/, 'a Student\'s Pass or visa', 'Student\'s Pass decisions are made by ICA (the Immigration & Checkpoints Authority), not by Tutee Connect or any other agent.']
+    ];
+    for (var i = 0; i < topics.length; i++) if (topics[i][0].test(s))
+      return 'No, and no one can honestly guarantee ' + topics[i][1] + '. ' + topics[i][2] + ' What we do is help you prepare a strong, honest application, and your counsellor tells you plainly where your profile stands at your free consultation.';
+    return null;
+  }
+  // "Which universities do you partner with?" ("partner" is not a spouse here) and review questions
+  // (the student stories on the page are illustrative placeholders, so they are never quoted).
+  function extraReply(text) {
+    var s = String(text || '').toLowerCase();
+    // Phase 14: questions this page cannot answer (our own numbers, how details are shared, what our services cost,
+    // off-topic): say so and route to a counsellor, never a guessed passage. No figures, no new claims.
+    if ((/\bhow many\b/.test(s) && /\b(you|you've|tutee)\b/.test(s) && /\b(students?|people|clients|applicants|families|placed|helped|sent|guided|counsell?ed|admissions?|visas?)\b/.test(s) && !/\b(family|spouse|partner|wife|husband|children|kids|dependants?|bring|come with|join)\b/.test(s)) || (/\b(success|approval|acceptance|placement|visa|admission) (rates?|ratios?|percentages?|records?)\b|\btrack record\b/.test(s) && /\b(your|you|tutee)\b/.test(s) && !/\b(universit\w*|colleges?|institut\w*|schools?)\b/.test(s)))
+      return 'We don\'t publish student numbers or success rates on this page, so I won\'t guess at them. A counsellor can tell you honestly how we work and what to expect for your profile on a [free call](#enquire).';
+    if ((/\b(share|sell|pass|give|send|disclose|hand|forward)\w*\b[^?.]*\b(my|our)\s+(personal\s+)?(details|data|information|info|number|phone|email|contacts?)\b/.test(s) && /\b(you|tutee|your (company|team))\b/.test(s) && !/\b(counsell?or|advisor|adviser|callback|call back|call me|contact me)\b/.test(s)) || /\b(privacy (policy|notice)|personal data|data protection|gdpr|dpdp)\b/.test(s) || (/\bprivacy\b/.test(s) && /\b(my|data|details|information)\b/.test(s)) || /\bmy (personal )?(data|details|information|info)\b[^?.]*\b(safe|secure|protected|stored|kept|used|deleted|delete|removed?)\b/.test(s) || /\bwho (sees|can see|gets|will see|has access to) my\b/.test(s))
+      return 'I can\'t answer questions about how your details are used or shared reliably from this page, so I won\'t guess. Please ask a counsellor directly: [reserve a free call](#enquire).';
+    if (/\bhow much (do|does|will|would) (you|you guys|tutee( connect)?|your (company|team|service|agency|consultancy)) (charge|cost|take)\b|\bdo you (charge|take (a )?(fee|commission))\b|\b(service|consultancy|consultant|agency|agent|counsell?ing|counsell?or) (fees?|charges?)\b/.test(s) || (/\b(your|tutee( connect)?'?s?) (fees?|charges?|price|pricing)\b/.test(s) && !/\b(tuition|visa|universit\w*|colleges?|living|rent|accommodation|insurance|application)\b/.test(s)))
+      return 'This page doesn\'t list what our services cost, so I won\'t guess. Your [first call with an advisor](#enquire) is free, and a counsellor can explain any costs then. If you meant the cost of studying in Singapore, ask me about tuition or living costs.';
+    if (/\b(mars|jupiter|saturn|venus|pluto|outer space|world cup|ipl|premier league|bitcoin|crypto|cryptocurrenc\w*|stock market|share price|lottery|horoscope|recipes?|tell me a joke)\b/.test(s))
+      return 'That\'s outside what I can help with. I answer questions about studying in Singapore, such as universities, courses, visas and working while you study, using what\'s on this page.';
+    if (/\b(partner\w*|tie.?ups?|affiliat\w*|official representatives?|collaborat\w*)\b/.test(s) && /\b(universit\w*|colleges?|institutions?|institutes?|schools?|polytechnics?|unis?|providers?)\b/.test(s) && !/\b(spouse|wife|husband|children|kids|family|visa)\b/.test(s))
+      return 'Our directory lists the institutions that can host a Student\'s Pass, built from official lists (ICA\'s list and the CPE register). Being on it doesn\'t mean an institution is a Tutee Connect partner. Your counsellor can answer questions about any institution on your shortlist.';
+    if (/\b(reviews?|testimonials?|ratings?|feedback|scam)\b|students say|\b(do|did) (your )?(past |former )?students (say|think)\b/.test(s))
+      return 'We\'re still collecting verified reviews from our students, and we\'ll only publish ones they\'ve agreed to share. Until then, the fastest way to judge us is a free consultation: a counsellor will tell you honestly what Singapore would take for your profile.';
+    return null;
+  }
   function needsCounsellor(q) {
     for (var i = 0; i < NEEDS_COUNSELLOR.length; i++) { var n = NEEDS_COUNSELLOR[i]; if (n[0].test(q) && (!n[1] || n[1].test(q))) return n[2]; }
     return '';
@@ -293,6 +335,10 @@
     if(/^(hi|hello|hey|hii+|namaste|vanakkam|good (morning|afternoon|evening)|yo)\b[\s!.]*$/.test(q))return topicAnswer(T[0]);
     if(/^(thanks|thank you|thx|cheers|great|awesome|perfect|cool|ok|okay)\b/.test(q))return topicAnswer(T[1]);
     if(/^(bye|goodbye|see you|that'?s all)\b/.test(q))return {text:'Goodbye, and all the best with your plans! When you\'re ready, [reserve your free call](#enquire) or message us on '+WA+'.',id:'bye'};
+    var guar=guaranteeReply(raw);
+    if(guar){ctx={inst:null,id:null};return {text:guar,l:['#enquire','Reserve my free call'],s:['Request a callback','What happens after I graduate?'],id:'guarantee'};}
+    var extra=extraReply(raw);
+    if(extra){ctx={inst:null,id:null};return {text:extra,l:['#enquire','Reserve my free call'],s:['Which universities can I apply to?','Request a callback'],id:'extra'};}
     var unsure=!namesLandmark(q)&&needsCounsellor(q);
     if(unsure){ctx={inst:null,id:null};
       return {text:unsure+' An advisor can check it for you on a free call: [reserve a call](#enquire) or message us on '+WA+'.',l:['#enquire','Reserve my free call'],s:['Request a callback','Which universities can I apply to?'],id:'none'};}
@@ -324,8 +370,8 @@
     if(nearQ&&!(DB&&DB.length)){
       var spot0=LANDMARKS.filter(function(x){return x[1].test(q);})[0];
       if(spot0){ctx={inst:null,id:'list'};
-        return {text:'**'+spot0[0]+'** is closest to the institutions in '+spot0[3]+'. I couldn\'t load the institution list just now to name them, so open the [institutions page](/institutions) and look for those areas, or ask an advisor on your free call.',
-          l:['/institutions','Browse all 126 institutions'],s:['Request a callback','List the polytechnics'],id:'list'};}
+        return {text:'**'+spot0[0]+'** is closest to the institutions in '+spot0[3]+'. I couldn\'t load the institution list just now to name them, so open the [institutions page](institutions.html) and look for those areas, or ask an advisor on your free call.',
+          l:['institutions.html','Browse all 126 institutions'],s:['Request a callback','List the polytechnics'],id:'list'};}
     }
     if(nearQ&&DB&&DB.length){
       var spot=LANDMARKS.filter(function(x){return x[1].test(q);})[0];
@@ -422,9 +468,13 @@
   }
 
   /* ---------- a small, safe markdown: **bold**, *italic*, [text](#id | page.html | https://), "- " lists ---------- */
+  /* on the institutions page the answers' in-page links (#enquire, #costs...) point at the home page, and links to
+     the institutions page itself just reload it, which is harmless */
+  var AWAY=document.getElementById('enquire')?'':'index.html';
+  function away(h){return AWAY&&h.charAt(0)==='#'?AWAY+h:h;}
   function md(text){
     var inline=function(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s).,!?]|$)/g,'$1<i>$2</i>')
-      .replace(/\[([^\]]+)\]\((#[\w-]+|[\w-]+\.html(?:#[\w-]+)?|\/[\w-]*(?:#[\w-]+)?|https:\/\/[^\s)]+)\)/g,function(m,t,h){return '<a href="'+h+'"'+(/^https:/.test(h)?' target="_blank" rel="noopener"':'')+'>'+t+'</a>';});};
+      .replace(/\[([^\]]+)\]\((#[\w-]+|[\w-]+\.html(?:#[\w-]+)?|\/[\w-]*(?:#[\w-]+)?|https:\/\/[^\s)]+)\)/g,function(m,t,h){return '<a href="'+away(h)+'"'+(/^https:/.test(h)?' target="_blank" rel="noopener"':'')+'>'+t+'</a>';});};
     var out=[],ul=null;
     String(text).split('\n').forEach(function(line){var l=line.trim();
       if(/^[-•]\s+/.test(l)){(ul=ul||[]).push('<li>'+inline(l.replace(/^[-•]\s+/,''))+'</li>');return;}
@@ -445,11 +495,12 @@
     btn.addEventListener('pointerenter',ensureData,{once:true});
     document.body.appendChild(btn);
     /* phones: the button sits in the bottom action bar instead of floating over the page */
-    var bar=document.getElementById('mBar'),mm=window.matchMedia&&matchMedia('(max-width: 760px)');
+    var bar=document.getElementById('mBar'),mm=window.matchMedia&&matchMedia('(max-width: 640px)');
     function dock(){if(!bar||!mm)return;if(mm.matches){bar.insertBefore(btn,bar.firstChild);bar.classList.add('has-tai');btn.classList.add('tai-in-bar');}
       else{document.body.appendChild(btn);bar.classList.remove('has-tai');btn.classList.remove('tai-in-bar');}}
     dock();if(mm&&mm.addEventListener)mm.addEventListener('change',dock);
     requestAnimationFrame(function(){btn.classList.add('in');});
+    if(pending){var q=pending;pending=null;show();ask(q);}
   }
   function build(){built=true;
     box=document.createElement('div');box.className='tai';box.id='taiBox';box.setAttribute('role','dialog');box.setAttribute('aria-label','Tutee AI chat');box.hidden=true;
@@ -472,14 +523,14 @@
   }
   function setChips(list){chips.innerHTML='';(list||[]).slice(0,4).forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t;chips.appendChild(b);});}
   function add(cls,html){var m=document.createElement('div');m.className='tai-m '+cls;m.innerHTML=html;log.appendChild(m);log.scrollTop=log.scrollHeight;return m;}
-  function botHtml(r){return md(r.text)+(r.l?'<a class="tai-go" href="'+esc(r.l[0])+'">'+esc(r.l[1])+' <span aria-hidden="true">→</span></a>':'');}
+  function botHtml(r){return md(r.text)+(r.l?'<a class="tai-go" href="'+esc(away(r.l[0]))+'">'+esc(r.l[1])+' <span aria-hidden="true">→</span></a>':'');}
   function paint(){log.innerHTML='';
     var hello=T[0];add('bot',md(hello.a[0]));
     history.forEach(function(m){if(m.role==='user')add('me','<p>'+esc(m.text)+'</p>');else add('bot',botHtml(m));});
     var last=history[history.length-1];setChips(!history.length?CHIPS:last&&last.role==='bot'?last.s:[]);}
   function ask(q){
     q=String(q||'').trim();if(!q||busy)return;
-    if(/^reserve (a|my) free call$/i.test(q)){add('me','<p>'+esc(q)+'</p>');close();var a=document.querySelector('a[href="#enquire"]');if(a)a.click();if(window.tcSetCta)window.tcSetCta('chat');return;}
+    if(/^reserve (a|my) free call$/i.test(q)){add('me','<p>'+esc(q)+'</p>');close();var a=document.querySelector('a[href="#enquire"]');if(a)a.click();else if(AWAY)location.href=AWAY+'#enquire';if(window.tcSetCta)window.tcSetCta('chat');return;}
     busy=true;input.value='';add('me','<p>'+esc(q)+'</p>');setChips([]);
     history.push({role:'user',text:q});persist();
     var dots=add('bot typing','<span></span><span></span><span></span>'),t0=Date.now();
@@ -497,9 +548,13 @@
     setTimeout(function(){if(!open)box.hidden=true;},reduce?0:260);try{btn.focus({preventScroll:true});}catch(e){}}
 
   /* for tests and other scripts on the page: ask a question without opening the window */
-  window.TuteeAI={answer:function(q){return (DB?Promise.resolve():ensureData()).then(function(){var r=leadStep(q);return r===null?answer(q):r;});},ensureData:ensureData,open:function(){if(btn)show();}};
+  window.TuteeAI={answer:function(q){return (DB?Promise.resolve():ensureData()).then(function(){var r=leadStep(q);return r===null?answer(q):r;});},ensureData:ensureData,open:function(){if(btn)show();},
+    /* open the chat and ask a question (the institutions page's "Ask Tutee AI about ..."); before the button is in,
+       the question waits for it */
+    ask:function(q){if(btn){if(!open)show();ask(q);}else pending=q;return true;}};
+  var pending=null;
 
-  function start(){var css=document.createElement('link');css.rel='stylesheet';css.href=new URL('../css/sg-tutee-ai.css?v=5',SRC).href;
+  function start(){var css=document.createElement('link');css.rel='stylesheet';css.href=new URL('../css/sg-tutee-ai.css?v=6',SRC).href;
     css.onload=addButton;document.head.appendChild(css);}
   var SRC=(document.currentScript&&document.currentScript.src)||location.href;
   if(document.readyState==='complete')setTimeout(start,300);else addEventListener('load',function(){setTimeout(start,300);});

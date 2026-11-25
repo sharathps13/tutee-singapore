@@ -1,0 +1,430 @@
+/* Section layouts (loaded after every other stylesheet on the home page).
+     #costs   four ways to pay in one row, then the free cost plan (the cards and band are styled in sg-landing.css;
+              this file only sizes them for every screen)
+     #family  a "who can join you, and when" matrix beside the photo story
+   The Honest fit check (#fit), Student's Pass line (#students-pass) and admissions routes (#admissions) were removed
+   from the page, with their styles.
+   Shared language: JetBrains Mono for data labels, hairline rules, Fraunces for titles.
+   Every colour pair below is checked for 4.5:1 or better in light and dark mode. */
+
+
+:root{
+  --sx-line:rgba(15,62,72,.14);
+  --sx-grid:rgba(15,62,72,.055);
+  --sx-panel:#FFFFFF;
+  --sx-sunk:#EEF4F5;
+  --sx-label:#4E6266;           /* mono labels: 6.4:1 on white, 5.8:1 on the sunk panels */
+  --sx-ok:#1B7A4E;              /* "yes" text: 4.7:1 on its own tint */
+  --sx-ok-bg:#E7F5EE;
+  --sx-no:#A51D2A;              /* "no" text: 6.5:1 on its own tint */
+  --sx-no-bg:#FBECEC;
+  --sx-amber:#8A5A00;           /* amber text: 5.4:1 on its own tint */
+  --sx-amber-bg:#FFF4DC;
+  --sx-night:#0B2C34;           /* the dark bands (Student's Pass line, Think twice) */
+  --sx-night-2:#0F3E48;
+}
+html[data-mode="dark"]{
+  --sx-line:rgba(228,239,237,.14);
+  --sx-grid:rgba(228,239,237,.045);
+  --sx-panel:#11262D;
+  --sx-sunk:#0D2128;
+  --sx-label:#A9BDB9;           /* on #11262D: 8.0:1 */
+  --sx-ok:#7EDCAA;              /* on #11262D: 9.5:1 (7.6:1 on its tint) */
+  --sx-ok-bg:rgba(126,220,170,.10);
+  --sx-no:#FF9AA0;              /* on #11262D: 7.8:1 (6.5:1 on its tint) */
+  --sx-no-bg:rgba(255,154,160,.10);
+  --sx-amber:#F2C46B;           /* on #11262D: 9.6:1 (7.7:1 on its tint) */
+  --sx-amber-bg:rgba(242,196,107,.10);
+  --sx-night:#061519;
+  --sx-night-2:#0C2A31;
+}
+
+/* ======================================================================================================
+   #costs: the four ways to pay in one row (the MOE Tuition Grant card leads), then the free cost plan band. The cards
+   and the band are drawn by .fund and .fee-cta in sg-landing.css; this only sizes them for each screen. Phones keep
+   sg-mobile.js's accordion (sg-mobile.css)
+   ====================================================================================================== */
+.cost{background:var(--mist)}
+#costs .fund-grid{margin-top:clamp(22px,3vw,36px);grid-template-columns:minmax(0,1.25fr) repeat(3,minmax(0,1fr));align-items:stretch}
+#costs .fund{min-width:0}
+#costs .fee-cta{margin-top:clamp(14px,1.6vw,20px)}
+#costs .fee-cta .btn{flex:none}
+#costs .partners-label{margin-top:clamp(26px,3.2vw,40px)}
+/* small laptops: four columns still, with a little less padding so the words keep their width */
+@media (min-width:1101px) and (max-width:1260px){
+  #costs .fund{padding:20px}
+  #costs .fund h3{font-size:19px}
+  #costs .fund p{font-size:15px}
+}
+/* tablets: two by two */
+@media (min-width:641px) and (max-width:1100px){#costs .fund-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ======================================================================================================
+   #family: who can live with you, and when (a matrix beside the photo story)
+   ====================================================================================================== */
+.fam-matrix{margin-top:24px;border-radius:24px;background:var(--sx-panel);border:1px solid var(--sx-line);box-shadow:0 26px 54px -42px rgba(15,41,48,.55);overflow:hidden}
+.fm-axis{margin:0;display:grid;grid-template-columns:auto minmax(24px,1fr) auto;align-items:center;gap:12px;padding:12px 18px;font:600 11px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sx-label);border-bottom:1px solid var(--sx-line);background:var(--sx-sunk)}
+.fm-axis i{position:relative;height:2px;background:linear-gradient(90deg,var(--sx-label),#D92B3A)}
+.fm-axis i::after{content:"";position:absolute;right:-1px;top:50%;width:8px;height:8px;border:solid #D92B3A;border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg)}
+.fm-axis span:last-child{color:var(--accent-text)}
+.fm-table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.45}
+.fm-table thead th{padding:14px 16px 10px;text-align:left;font:700 13px/1.2 var(--body);color:var(--ink);border-bottom:1px solid var(--sx-line)}
+.fm-table thead td{border-bottom:1px solid var(--sx-line)}
+.fm-table tbody th{width:31%;padding:16px;text-align:left;vertical-align:top;font:700 15px/1.35 var(--body);color:var(--ink);border-bottom:1px solid var(--sx-line)}
+.fm-ic{display:grid;place-items:center;width:38px;height:38px;margin-bottom:10px;border-radius:12px;background:var(--mist);color:var(--icon)}
+.fm-ic svg{width:19px;height:19px}
+.fm-table td{padding:16px;vertical-align:top;border-bottom:1px solid var(--sx-line);border-left:1px solid var(--sx-line);color:var(--muted)}
+.fm-table td > *{display:block}
+.fm-table tbody tr:last-child > *{border-bottom:0}
+.fm-table td.fm-study{background:repeating-linear-gradient(135deg,transparent 0 9px,var(--sx-grid) 9px 10px)}
+.fm-pass{font:700 16px/1.25 var(--display);color:var(--ink);margin-bottom:4px}
+.fm-chip{display:inline-block!important;justify-self:start;width:max-content;max-width:100%;margin:8px 0 0;padding:5px 10px;border-radius:999px;font:700 12px/1.2 var(--body)}
+.fm-study .fm-chip{margin:0 0 8px}
+.fm-chip.no{background:var(--sx-no-bg);color:var(--sx-no)}
+.fm-chip.part{background:var(--sx-amber-bg);color:var(--sx-amber)}
+#family .fam-note{margin-top:14px}
+@media (hover:hover) and (pointer:fine){.fm-table tbody tr:hover th .fm-ic{background:#D92B3A;color:#fff;transition:background .3s,color .3s}}
+.anim #family:not(.sec-in) .fam-matrix{opacity:0}
+.anim #family.sec-in:not(.sec-done) .fam-matrix{animation:kRise .8s var(--ease-out) .35s both}
+@media (max-width:640px){
+  #family .fam-matrix{order:5;margin-top:4px;border-radius:18px}
+  .fm-axis{padding:10px 14px;font-size:10px}
+  .fm-table,.fm-table tbody{display:block}
+  .fm-table thead{display:none}
+  .fm-table tbody tr{display:grid;grid-template-columns:minmax(0,1fr);border-bottom:1px solid var(--sx-line)}
+  .fm-table tbody tr:last-child{border-bottom:0}
+  .fm-table tbody th,.fm-table td{display:block;width:auto;border:0!important;padding:12px 14px}
+  .fm-table tbody th{display:flex;align-items:center;gap:10px;padding-bottom:4px}
+  .fm-ic{margin:0;width:32px;height:32px;border-radius:10px;flex:none}
+  .fm-table td{padding-top:6px}
+  .fm-table td.fm-study{order:-1;border-bottom:1px solid var(--sx-line)!important;padding:12px 14px}
+  .fm-table td:not(.fm-study)::before{content:"Once you hold a work pass";display:block;margin-bottom:4px;font:600 10.5px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sx-label)}
+  .fm-table td.fm-study::before{content:"While you study";display:block;margin-bottom:6px;font:600 10.5px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sx-label)}
+  /* the photo: no floating chip over the city on a small screen, and a darker foot so the caption reads */
+  #family .fam-photo .float{display:none!important}
+  #family .fam-photo{aspect-ratio:4/3!important}
+  #family .fam-photo::after{background:linear-gradient(180deg,transparent 30%,rgba(10,39,48,.92) 88%)}
+  #family .fam-photo .cap span{text-shadow:0 1px 10px rgba(0,0,0,.55)}
+}
+
+/* ======================================================================================================
+   #pathway: the slider's stops carry the rule for each stage (from the passes on the cards), so the scrubber
+   reads as a timeline: your course, a one-year LTVP, an Employment Pass through an employer, PR decided by ICA
+   ====================================================================================================== */
+.pw-stops{height:54px}
+.pw-stops button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 11px;border-radius:14px}
+.pw-stops button small{font:600 10.5px/1.1 var(--mono);letter-spacing:.02em;text-transform:none}
+@media (max-width:420px){.pw-stops{height:34px}.pw-stops button small{display:none}.pw-stops button{border-radius:999px;padding:6px 8px}}
+/* ======================================================================================================
+   Final visual QA (Phase 10): small fixes to the kept sections. Layout only; no text changes.
+   ====================================================================================================== */
+
+/* first screen: the Tutee AI launcher (fixed, bottom left) steps aside while it would sit on the hero's study-level
+   chips, buttons, proof row or boarding pass (sg-sections.js sets .sx-tai-aside), and is back once they scroll on.
+   Hidden with visibility as well, so it also leaves the tab order while it is out of sight */
+html.sx-tai-aside .tai-btn:not(.tai-in-bar){opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,visibility 0s linear .25s}
+
+/* phones and tablets, first screen: the hero photo pushes "Start my journey" below the fold, so while the hero is on
+   screen but that button is not, the bottom bar (phones) or the floating dock (tablets) shows (sg-sections.js sets
+   .sx-cta-far). It steps aside while the hero button itself is in view; after the hero, sg-landing.js runs it as before */
+/* not on very short screens (e.g. 320x568), where the bar would sit on the H1 at load; there it appears after the hero as before */
+@media (max-width:1100px) and (min-height:600px){
+  html.sx-cta-far .m-bar{transform:none}
+  html.sx-cta-far .float-dock{transform:none;opacity:1;pointer-events:auto}
+}
+
+/* #services, narrow phones: "Request this service" drops under the arrows instead of running out of the panel */
+@media (max-width:369px){
+  .sp-nav{flex-wrap:wrap;justify-content:center}
+  .sp-nav .btn{flex:1 1 100%}
+}
+
+/* #universities, phones: the shortlist heart keeps inside the card (its 10px desktop margin pushed it into the padding) */
+@media (max-width:640px){.uni-card .uc-heart{margin-left:0}}
+
+/* #faq, two columns: the topic chip sits above the question, as on phones, so every question starts on the same line */
+@media (min-width:821px){
+  .faq-item summary{grid-template-columns:minmax(0,1fr) auto;row-gap:8px}
+  .faq-item .cat{grid-column:1/-1;justify-self:start}
+}
+#faq .help-band b{line-height:1.3}
+
+/* #enquire, desktop: the heading, promises and contact details stay beside the form while it is filled in,
+   instead of scrolling away and leaving the left column empty. The section clips with overflow:clip, which (unlike
+   hidden) is not a scroll container, so the sticky column works; browsers without clip keep hidden and no sticky */
+@media (min-width:981px) and (min-height:760px){
+  .enquire{overflow:clip}
+  .enq-copy{position:sticky;top:104px}
+}
+
+/* ======================================================================================================
+   Fit to screen. Sizes and spacing only: no text or colour changes.
+   Laptops are often short: a 1366x768 screen shows about 1366x630 in the browser, and 125% or 150% display scaling
+   turns a 1920x1080 screen into 1536x864 or 1280x720. Spacing and headings therefore follow the screen's height as
+   well as its width, so a section's heading and its content share the screen. Phones keep their own sizes
+   (sg-landing.css and sg-mobile.css below 641px); very wide screens stop growing at the same caps as before.
+   ====================================================================================================== */
+@media (min-width:641px){
+  section{padding-block:clamp(52px,min(6.4vw,9.5vh),92px)}
+  h2{font-size:clamp(28px,min(3.6vw,5.9vh),44px)}
+  .lede{font-size:clamp(16px,min(1.4vw,2.4vh),18px)}
+  .enq-copy h2{font-size:clamp(30px,min(3.8vw,6.2vh),46px)}
+  /* section heads to their content */
+  .why-grid,.top4{margin-top:clamp(22px,3vw,40px)}
+}
+
+/* the first screen on laptops and desktops: the words, the study-level chips, the main button and the boarding pass
+   all fit on screen without scrolling, from 1280x600 up to 1440x900 */
+@media (min-width:1001px) and (max-height:920px){
+  .wh-grid{padding-top:clamp(100px,13vh,106px);padding-bottom:clamp(36px,8vh,76px)}
+  .wh-live{margin-bottom:10px}
+  .wh-hello{font-size:clamp(28px,4.6vh,40px)}
+  .wh-kw{margin-bottom:8px}
+  .wh-title{font-size:clamp(34px,6.4vh,52px)}
+  .wh-lede{margin-top:clamp(8px,1.6vh,14px);line-height:1.55}
+  .wh-pick{margin-top:clamp(12px,2.2vh,20px)}
+  .wh-ctas{margin-top:clamp(12px,2.2vh,20px)}
+}
+@media (min-width:1001px) and (max-height:700px){
+  .wh-live{padding:6px 12px 6px 10px;font-size:12.5px}
+  .wh-hello{line-height:1.15}
+  .wh-lede{font-size:16px;line-height:1.5;max-width:48ch}
+  .wh-pick-l{margin-bottom:2px}
+  .wh-pick button{min-height:40px;font-size:14.5px}
+  .wh-btn{min-height:50px;font-size:17px}
+  .wh-btn-ic{width:36px;height:36px}
+  .wh-link{min-height:44px}
+  .wh-scroll{display:none}
+  .wh-stamp{width:72px;height:72px;top:-30px}
+}
+
+/* tablets and phones: the photograph across the top is capped at part of the screen's height, so on a tablet (and
+   a phone held sideways) the welcome, the heading and the buttons are not pushed a whole screen down */
+@media (max-width:1000px){
+  .wh{--wh-ph:min(calc(100vw / var(--wh-ar)),40vh)}
+}
+
+/* What we do: on short laptop screens the list of nine services is tighter, so it stays about as tall as the panel */
+@media (min-width:1001px) and (max-height:920px){
+  .svc-list{gap:12px}
+  .svc-tab{padding-block:8px}
+}
+
+/* FAQ: the questions sit a little closer, so the list and its "Still unsure?" band take less of the page */
+@media (min-width:641px){
+  .faq-list{gap:10px;margin-top:clamp(20px,2.6vw,30px)}
+  .faq-item summary{padding:14px 16px 14px 18px;font-size:16px}
+}
+
+/* ======================================================================================================
+   One section, one screen (laptops, desktops and tablets held sideways: 1001px wide and up).
+   assets/js/sg-fit.js scales a section's content column down (CSS zoom) when the section is taller than the screen
+   under the navigation. The spacing here keeps that scaling small: the sticky navigation already separates the
+   sections, so they need less padding of their own, and every section's heading block is a little tighter.
+   ====================================================================================================== */
+@media (min-width:1001px){
+  main > section:not(.wh):not(.facts){padding-block:clamp(30px,4.6vh,60px)}
+  section#why{padding-bottom:clamp(24px,3.4vh,44px)!important}
+  section#how{padding-top:clamp(30px,4.6vh,60px)!important}
+  main > section .sec-head .lede,main > section .jr-head .lede{margin-top:10px}
+  .kicker{margin-bottom:10px}
+}
+/* FAQ on wide screens: the topic buttons above the list already sort the questions, so each question is one row
+   without its own topic chip, and the list takes about half the height */
+@media (min-width:1001px){
+  .faq-item .cat{display:none}
+  .faq-item summary{grid-template-columns:minmax(0,1fr) auto;min-height:58px;padding-block:10px}
+}
+
+/* Desktop and laptop sizes for the sections themselves, so each needs little or no scaling to fit a screen.
+   Layout and size only: every word, link and control stays on the page. */
+@media (min-width:1001px){
+  h2{font-size:clamp(28px,min(3vw,5.2vh),40px)}
+  .enq-copy h2{font-size:clamp(30px,min(3.2vw,5.6vh),42px)}
+  .lede{font-size:clamp(15.5px,min(1.25vw,2.2vh),17px);line-height:1.6}
+
+  /* a section's heading with its introduction beside it, not under it; a button or link in the head goes under the
+     introduction */
+  .sec-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:clamp(28px,4vw,64px);row-gap:12px;align-items:end}
+  .sec-head > div:first-child{display:contents}
+  .sec-head > div:first-child > .kicker{grid-column:1/-1;justify-self:start;margin-bottom:0}
+  .sec-head > div:first-child > h2{grid-column:1}
+  .sec-head > div:first-child > .lede{grid-column:2;margin:0;max-width:none}
+  .sec-head > a{grid-column:2;justify-self:start}
+  .jr-head > div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:clamp(28px,4vw,56px);align-items:end}
+  .jr-head > div > .kicker{grid-column:1/-1;justify-self:start}
+  .jr-head > div > .lede{margin:0}
+  .jr-stamp{width:104px;height:104px}
+
+  /* How it works */
+  .jr-map{margin-top:clamp(10px,1.8vh,22px)}
+  .jr-stage{margin-top:10px;padding:clamp(18px,2vw,26px)}
+  .jr-num b{font-size:36px}
+  .jr-main h3{font-size:clamp(24px,2.2vw,30px)}
+  .jr-main ul{margin-top:10px}
+  .jr-get{padding:18px}
+  .jr-get .jr-facts{gap:8px;padding-bottom:12px}
+  .jr-ctrl{margin-top:12px;padding-top:12px}
+
+  /* What we do */
+  .svc-wrap{margin-top:clamp(16px,2.4vh,28px)}
+  .svc-list{gap:8px}
+  .phase h4{margin-bottom:4px}
+  .svc-tab{padding:6px 12px}
+  .svc-tab .n{width:36px;height:36px}
+  .svc-panel{min-height:0;--band:190px;padding:22px 26px;gap:12px}
+  .sp-content{gap:12px}
+  .svc-panel h3{font-size:clamp(26px,2.4vw,32px)}
+  .sp-main p{font-size:16px;line-height:1.55}
+  .sp-card{padding:14px 18px}
+
+  /* Universities */
+  .top4{margin-top:clamp(16px,2.4vh,28px)}
+  .uni-card dl div:first-child{min-height:0}
+  .types{margin-top:14px}
+  .type{padding:16px 18px;gap:8px}
+  .type .count b{font-size:30px}
+  /* the third link to the full list (the head button and the private-institutions card already go there) */
+  .uni-more{display:none}
+
+  /* Funding */
+  #costs .fund-grid{grid-template-columns:minmax(0,1.45fr) repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(16px,2.4vh,28px)}
+  #costs .fund{padding:20px;gap:10px}
+  #costs .fund h3{font-size:19px}
+  #costs .fund p{font-size:14.5px;line-height:1.55}
+  #costs .fund.feature ul{gap:6px;font-size:14px}
+  #costs .fee-cta{margin-top:14px;padding:20px 28px;gap:12px 24px;flex-wrap:nowrap}
+  #costs .fee-cta-text{max-width:none;flex:1 1 auto}
+  #costs .fee-cta h3{font-size:clamp(22px,2vw,26px)}
+  #costs .fee-cta p{margin-top:4px;font-size:15px}
+  #costs .fee-cta ul{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:10px}
+  #costs .fee-cta li{font-size:14.5px}
+  #costs .partners-label{margin-top:16px}
+
+  /* Your pathway */
+  .pw-stage{margin-top:clamp(10px,1.6vh,20px)}
+  .pw-wallet{padding:80px 36px 26px 22px}
+  .pw-card{min-height:260px;padding:22px 24px 20px}
+  .pw-now{margin-bottom:12px}
+  .pw-rights li{padding:10px 12px}
+  .pw-scrub{margin-top:16px}
+  .pw .ep-note{margin-top:clamp(12px,2vh,22px);padding:12px 16px;font-size:14px}
+
+  /* Bringing your family */
+  .fam-photo{aspect-ratio:7/8}
+  .fm-table tbody th,.fm-table td{padding:11px 14px}
+  .fm-table thead th{padding:10px 14px 8px}
+  .fm-ic{width:32px;height:32px;margin-bottom:6px}
+  .fam-matrix{margin-top:16px}
+
+  /* FAQ */
+  #faq .center h2{max-width:none}
+  .faq-filters{margin-top:14px}
+  .faq-filters button{padding:7px 14px;font-size:14px}
+  .faq-list{gap:8px;margin-top:14px}
+  .faq-item summary{min-height:50px;padding:8px 14px 8px 18px;font-size:15.5px}
+  .faq-item .pm{width:28px;height:28px}
+  #faq .help-band{margin-top:16px;padding:12px 18px}
+  #faq .help-band .n{width:44px;height:44px;border-radius:14px}
+
+  /* Your free consultation */
+  .enq-copy .promise{margin-top:16px;gap:8px}
+  .enq-alt{margin-top:16px}
+}
+@media (min-width:1001px){
+  /* How it works: the stops a little closer to their labels */
+  .jr-stop{gap:6px}
+  .jr-head h2{max-width:22ch}
+  /* Universities: the long heading gets the wider column; the cards are a little tighter */
+  #universities .sec-head{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+  .uni-card{padding:16px 16px 12px;gap:10px}
+  .crest{width:44px;height:44px;border-radius:13px;font-size:15px}
+  .qsrank b{font-size:32px}
+  .uni-card h3{font-size:18px}
+  .uni-card dl div{padding:7px 0}
+  .type .chips span{padding:3px 9px}
+  /* Funding: the loan partners sit on one line, their label beside the logos */
+  #costs .loan-partners{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:20px;margin-top:16px}
+  #costs .loan-partners .partners-label{margin:0;max-width:17ch;line-height:1.35;font-size:13px}
+  #costs .loan-partners .partners{margin:0}
+  #costs .partners img{height:48px;padding:6px 12px}
+  /* Your pathway: the fanned passes keep room below them, clear of the note */
+  .pw-wallet{padding:48px 40px 56px 26px}
+  /* FAQ: the heading and its line each on one row (the head's 760px limit is set in the page) */
+  #faq .center{max-width:none!important}
+  #faq .center .lede{max-width:none}
+}
+@media (min-width:1001px){
+  /* Funding: a little less padding in the cards and the cost-plan band */
+  #costs .fund{padding:18px}
+  #costs .fund-ic{width:42px;height:42px}
+  #costs .fee-cta{padding:16px 26px}
+  #costs .fee-cta h3{font-size:clamp(21px,1.8vw,24px)}
+  /* Universities on a tablet held sideways (1001-1040px): four across, as on laptops */
+  .top4,.types{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (min-width:1001px){
+  /* How it works: the seven stops' panels share one cell, so the card keeps the height of the tallest stop and the
+     section stays the same size (and on one screen) while the tour moves from stop to stop */
+  .jr-stage{display:grid;grid-template-columns:minmax(0,1fr)}
+  .jr-stage > .jr-panel{grid-area:1/1}
+  .jr-stage > .jr-panel[hidden]{display:grid;visibility:hidden}
+}
+@media (min-width:1001px){
+  /* Funding: the cost-plan band in one band-high row: its heading and line on the left, the three points beside them,
+     the button on the right */
+  #costs .fee-cta-text{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(20px,2.4vw,36px);align-items:center}
+  #costs .fee-cta-text > h3,#costs .fee-cta-text > p{grid-column:1}
+  #costs .fee-cta-text > ul{grid-column:2;grid-row:1/3;display:grid;gap:6px;margin:0}
+}
+/* short laptop screens (about 740px of page or less: 1080p laptops at 125-150% scaling): the last few pixels */
+@media (min-width:1001px) and (max-height:740px){
+  main > section:not(.wh):not(.facts){padding-block:22px}
+  section#why{padding-bottom:20px!important}
+  section#how{padding-top:22px!important}
+  h2{font-size:clamp(28px,4.6vh,32px)}
+  .sec-head{row-gap:8px}
+  .jr-stage{padding:16px 20px}
+  .jr-ctrl{margin-top:10px;padding-top:10px}
+  .uni-card{gap:8px}
+  .types{margin-top:10px}
+  .fam-photo{aspect-ratio:1/1}
+  .faq-item summary{min-height:44px}
+  .faq-list{gap:6px}
+  #faq .help-band{margin-top:12px}
+}
+/* short laptop windows: the navigation bar (and its progress line) slides up out of the way while the page scrolls
+   down and back while it scrolls up (sg-fit.js sets html.tc-autonav and html.nav-away), so each section has the whole
+   window; in-page anchors land 12px from the top */
+@media (min-width:1001px) and (max-height:760px){
+  html.tc-autonav{scroll-padding-top:12px}
+  html.tc-autonav .nav{transition:transform .38s cubic-bezier(.16,1,.3,1)}
+  html.tc-autonav.nav-away .nav{transform:translateY(calc(-100% - 40px))}
+}
+@media (prefers-reduced-motion:reduce){html.tc-autonav .nav{transition:none}}
+
+/* #enquire on short laptop and desktop screens (1001px wide and up, 960px tall or less): the boarding pass is the
+   section's tallest part (about 940px at full size), so it alone decided how far the section had to shrink, and on
+   a 768px-tall laptop it could not fit even at the smallest zoom. Its layout, sizes of type and look stay as they
+   are; only the space inside it tightens: the ticket's header and route, the gaps between fields and the fields'
+   height (--fh, as phones already do in sg-landing.css). */
+@media (min-width:1001px) and (max-height:960px){
+  #enquire .pass-head{padding:12px 22px}
+  #enquire .pass-route{padding:12px 22px 8px}
+  #enquire .pr-end b{font-size:clamp(34px,5.6vh,48px)}
+  #enquire .pr-arc{height:44px}
+  #enquire .pass-meta div{padding:7px 12px}
+  #enquire .pass-tear{margin-top:12px}
+  #enquire .pass-tear.small{margin-top:0}
+  #enquire .pass-body{padding:12px 22px 14px}
+  #enquire .pass-body form{gap:10px 14px}
+  #enquire .pf{gap:4px}
+  #enquire .pass-body{--fh:46px}
+  #enquire .pass-btn{padding-top:13px;padding-bottom:13px}
+  #enquire .pass-foot{padding:10px 22px 12px}
+  #enquire .pass-foot canvas{height:36px}
+}
+@media (min-width:1001px) and (max-height:800px){
+  #enquire .pass-body{--fh:42px}
+  main > section#enquire{padding-block:26px}
+}
