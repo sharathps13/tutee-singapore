@@ -2,6 +2,18 @@ window.__ORIGINS={"IN": {"name": "India", "dial": "+91"}, "MAA": {"name": "Chenn
 (function(){
   var $=function(s,r){return (r||document).querySelector(s);},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
   var doc=document.documentElement;
+  /* below-the-fold photos are fetched once the page has loaded AND its first frame is on screen (or after 3s): on a
+     fast connection the load event can come before the first paint, and a photo started then would share the
+     connection with the hero photo and be counted in the first paint's critical path */
+  function afterPaint(fn){var done=false;function go(){if(!done){done=true;fn();}}
+    function wait(){var sup=window.PerformanceObserver&&PerformanceObserver.supportedEntryTypes;
+      if(sup&&sup.indexOf('paint')>=0){try{new PerformanceObserver(function(l,o){o.disconnect();setTimeout(go,0);}).observe({type:'paint',buffered:true});return;}catch(e){}}
+      requestAnimationFrame(function(){setTimeout(go,0);});}
+    if(document.readyState==='complete')wait();else window.addEventListener('load',wait,{once:true});
+    setTimeout(go,3000);}
+  /* the Why Singapore skyline (sg-landing.css: html.bg-on .why-bg, 140 KB) is one of them: the section is just below
+     the first screen, so the browser would otherwise start it in the same moment as the hero photo */
+  afterPaint(function(){doc.classList.add('bg-on');});
   function escH(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   /* analytics events go through tcTrack() from assets/js/analytics.js (GA4 behind consent, off until its GA_ID is set),
      which also records WhatsApp and phone taps and form_start by itself. Never any personal data */
@@ -117,7 +129,10 @@ window.__ORIGINS={"IN": {"name": "India", "dial": "+91"}, "MAA": {"name": "Chenn
     tabs.forEach(function(t,j){t.setAttribute('aria-selected',j===i?'true':'false');t.tabIndex=j===i?0:-1;});
     var s=SVC[i];if(!s)return;
     /* crossfade to this service's photo, once it is decoded (so the fade never waits on a decode mid-frame) */
-    var swap=function(){if(cur!==i)return;var next=layers[first?0:1-front];next.className='sp-layer svc-bg-'+i;void next.offsetWidth;next.classList.add('on');
+    /* the first photo is set while its section is still unrendered, far below the first screen: it needs no
+       crossfade, so no forced reflow (which would style that section and fetch the photo during the first paint);
+       it is fetched just after the first paint instead (preload(0) below) */
+    var swap=function(){if(cur!==i)return;var next=layers[first?0:1-front];next.className='sp-layer svc-bg-'+i;if(!first)void next.offsetWidth;next.classList.add('on');
       if(!first)layers[front].classList.remove('on');front=first?0:1-front;};
     if(first)swap();else{var done=false,go=function(){if(!done){done=true;swap();}};preload(i).then(go,go);setTimeout(go,250);}
     panel.setAttribute('data-tone',TONES[i]);
@@ -130,6 +145,7 @@ window.__ORIGINS={"IN": {"name": "India", "dial": "+91"}, "MAA": {"name": "Chenn
   showSvc(0);
   var pre={};function preload(i){if(pre[i])return pre[i];var im=new Image();im.src='assets/img/services/sg-service-'+(i+1)+'.webp';
     pre[i]=im.decode?im.decode().catch(function(){}):Promise.resolve();return pre[i];}
+  afterPaint(function(){preload(0);});
   /* load a service's photo as soon as it is hovered, focused or touched, ahead of the click */
   tabs.forEach(function(t,i){t.addEventListener('pointerenter',function(){preload(i);});t.addEventListener('pointerdown',function(){preload(i);});t.addEventListener('focus',function(){preload(i);});});
   $('#spNext').addEventListener('pointerenter',function(){preload((cur+1)%SVC.length);});
@@ -148,6 +164,9 @@ window.__ORIGINS={"IN": {"name": "India", "dial": "+91"}, "MAA": {"name": "Chenn
   /* ---------- FAQ filter ---------- */
   $$('.faq-filters button').forEach(function(b){b.addEventListener('click',function(){
     var c=b.dataset.cat,k=0;$$('.faq-filters button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    /* a topic shows every one of its questions (the short list counts questions in page order, so it would hide some);
+       "All" goes back to the short list unless "Show all" was used */
+    var fl=$('#faqList'),fm=$('#faqMore');if(fl){var open=c!=='all'||fl.dataset.expanded==='1';fl.classList.toggle('all',open);if(fm)fm.parentNode.hidden=open;}
     $$('.faq-item').forEach(function(d){var on=(c==='all'||d.dataset.cat===c);d.hidden=!on;d.classList.remove('shown');if(on){d.style.setProperty('--i',String(k++));void d.offsetWidth;d.classList.add('shown');}});});});
 
   });
@@ -346,7 +365,7 @@ window.__ORIGINS={"IN": {"name": "India", "dial": "+91"}, "MAA": {"name": "Chenn
   var docH=1;function measure(){trackW=vert?Math.max(0,navTrack.clientHeight):Math.max(0,navTrack.clientWidth-36-20);docH=Math.max(1,doc.scrollHeight-window.innerHeight);}
   later(measure);later(function(){req();});
   /* stops on the flight path: one per section, click to jump, hover for its name */
-  var STOPS=[['why','Why Singapore'],['how','How it works'],['services','What we do'],['universities','Universities'],['costs','Funding'],['pathway','Pathway'],['family','Family'],['stories','Student stories'],['faq','FAQ'],['enquire','Free consultation']];
+  var STOPS=[['why','Why Singapore'],['how','How it works'],['services','What we do'],['universities','Universities'],['costs','Funding'],['pathway','Pathway'],['family','Family'],['stories','Reviews'],['faq','FAQ'],['enquire','Free consultation']];
   stops=STOPS.map(function(s,i){var el=document.getElementById(s[0]);if(!el)return null;
     var b=document.createElement('button');b.type='button';b.className='nav-stop'+(i===STOPS.length-1?' last':'');b.setAttribute('aria-label','Go to '+s[1]);
     b.innerHTML='<span class="tip">'+s[1]+'</span>';navTrack.appendChild(b);
@@ -417,7 +436,7 @@ window.__ORIGINS={"IN": {"name": "India", "dial": "+91"}, "MAA": {"name": "Chenn
     $$('main > section, footer').forEach(function(s){pio.observe(s);});}
 
   /* FAQ: phones show five questions first */
-  (function(){var b=$('#faqMore');if(!b)return;b.addEventListener('click',function(){$('#faqList').classList.add('all');b.parentNode.hidden=true;});})();
+  (function(){var b=$('#faqMore');if(!b)return;b.addEventListener('click',function(){var fl=$('#faqList');fl.classList.add('all');fl.dataset.expanded='1';b.parentNode.hidden=true;});})();
   /* =================== family photos: auto-advance every 3s while visible; arrows, dots, swipe, keys and a full-size viewer =================== */
   (function(){
     var box=$('#famSlides');if(!box)return;var imgs=$$('img',box),dots=$$('.fam-dots button'),cap=$('#famCap'),i=0,timer=0,vis=false,held=0;
@@ -474,20 +493,26 @@ window.__ORIGINS={"IN": {"name": "India", "dial": "+91"}, "MAA": {"name": "Chenn
       var bs=$$('button[data-n]',ul),nx=bs[Math.min(i,bs.length-1)]||(!box.hidden&&$('.sl-add',box));if(nx)nx.focus({preventScroll:true});});
   })();
 
-  /* the floating shortlist button: beside "Reserve a free call" on wide screens, above the bottom bar on phones; shown
+  /* the floating shortlist button: bottom centre, above the bottom bar on phones; shown
      with the dock (after the hero, away while the form is on screen). Every add makes it bump and read "Added: NUS"
      for a moment; it glows now and then until it is first used */
   var slFab=(function(){
     var fab=$('#slFab');if(!fab)return null;
-    var cnt=$('#slFabN'),lbl=$('#slFabL'),mm=window.matchMedia&&matchMedia('(max-width: 640px)'),prev=null,addT=0,adding=false,seen=false,intro=false;
+    var cnt=$('#slFabN'),lbl=$('#slFabL'),prev=null,addT=0,adding=false,seen=false,intro=false;
     try{seen=localStorage.getItem('tc-slfab-seen')==='1';}catch(e){}
     function words(n){return n+(n===1?' institution':' institutions')+' shortlisted';}
     function replay(el,c){el.classList.remove('intro','bump','settle');void el.offsetWidth;el.classList.add(c);}
     function up(){return dockOn&&!fab.hidden;}
     function vis(){fab.classList.toggle('show',dockOn);
       if(up()&&!intro){intro=true;if(!reduce)replay(fab,'intro');}}
-    function place(){if(!mm)return;if(mm.matches){if(fab.parentNode!==document.body)document.body.appendChild(fab);}else if(fab.parentNode!==fc)fc.insertBefore(fab,fc.firstChild);}
-    place();if(mm&&mm.addEventListener)mm.addEventListener('change',place);
+    /* bottom centre of the screen on tablets and desktops (sg-sections.css), so it lives on the page, not in the corner
+       dock. Phones dock it in the bottom bar instead, as a heart with the count, just before WhatsApp (Tutee AI, when
+       it is there, keeps the first place), so it never floats over the page; its words stay for screen readers */
+    var pm=window.matchMedia&&matchMedia('(max-width: 640px)');
+    function place(){var inBar=!!(mb&&pm&&pm.matches);fab.classList.toggle('sl-in-bar',inBar);
+      if(inBar){var wa=mb.querySelector('.mb-wa');if(fab.parentNode!==mb||fab.nextElementSibling!==wa)mb.insertBefore(fab,wa||null);}
+      else if(fab.parentNode!==document.body)document.body.appendChild(fab);}
+    place();if(pm&&pm.addEventListener)pm.addEventListener('change',place);
     dockFns.push(vis);
     SL.on(function(l){var n=l.length,names=l.map(function(x){return x.n;});
       fab.hidden=!n;cnt.textContent=n;fab.classList.toggle('idle',!seen&&n>0);
@@ -594,16 +619,49 @@ window.__ORIGINS={"IN": {"name": "India", "dial": "+91"}, "MAA": {"name": "Chenn
     b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.12).toFixed(1)+'px,'+((e.clientY-r.top-r.height/2)*.2-2).toFixed(1)+'px)';});
     b.addEventListener('pointerleave',function(){b.style.transform='';});
   });
-  /* drag to scroll the stories rail */
-  $$('.rail').forEach(function(rail){
-    var down=false,sx=0,sl=0,moved=false;
-    rail.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sl=rail.scrollLeft;});
-    window.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx;if(Math.abs(dx)>4){moved=true;rail.classList.add('dragging');}rail.scrollLeft=sl-dx;});
-    window.addEventListener('pointerup',function(){if(!down)return;down=false;rail.classList.remove('dragging');});
-    rail.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();}},true);
+})();
+
+/* drag the stories sideways with a mouse (touch screens swipe the rail natively). While the cards are held, snapping
+   is off (.rail-free) so they follow the pointer exactly; on release they glide to the nearest card, and a quick
+   flick goes on to the next one. A drag never counts as a click on what it started over. This runs on every device:
+   it used to sit with the hover effects, which a touch laptop or "reduce motion" switches off. */
+(function(){
+  [].forEach.call(document.querySelectorAll('.rail'),function(rail){
+    var down=false,moved=false,sx=0,sl=0,lx=0,lt=0,v=0,pid=null,endT=0,
+        rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');
+    /* where card i snaps to: the rail is the cards' offsetParent (position:relative), so offsetLeft is in its own
+       scroll coordinates, zoomed or not */
+    function snapAt(i){var k=rail.children[i];return k?k.offsetLeft-(parseFloat(getComputedStyle(rail).scrollPaddingLeft)||0):0;}
+    function free(on){clearTimeout(endT);rail.classList.toggle('rail-free',on);}
+    rail.addEventListener('scrollend',function(){if(!down)free(false);});
+    rail.addEventListener('pointerdown',function(e){
+      if(e.pointerType!=='mouse'||e.button!==0||e.target.closest('a,button,input,select,textarea'))return;
+      down=true;moved=false;sx=lx=e.clientX;lt=e.timeStamp;v=0;sl=rail.scrollLeft;pid=e.pointerId;clearTimeout(endT);});
+    window.addEventListener('pointermove',function(e){
+      if(!down||e.pointerId!==pid)return;var dx=e.clientX-sx;
+      if(!moved){if(Math.abs(dx)<5)return;moved=true;free(true);rail.classList.add('dragging');try{rail.setPointerCapture(pid);}catch(_){}
+        var sel=window.getSelection&&getSelection();if(sel&&sel.removeAllRanges)sel.removeAllRanges();}
+      e.preventDefault();
+      var dt=Math.max(8,e.timeStamp-lt);v=v*.6+((e.clientX-lx)/dt)*.4;lx=e.clientX;lt=e.timeStamp;
+      /* a zoomed section (sg-fit.js) moves its content less than the pointer: divide by the zoom so the card stays
+         under the pointer */
+      rail.scrollLeft=sl-dx/(window.tcZoomOf?tcZoomOf(rail):1);});
+    function up(e){
+      if(!down||(e&&e.pointerId!==pid))return;down=false;rail.classList.remove('dragging');
+      if(!moved)return;
+      var n=rail.children.length,x=rail.scrollLeft,best=0,i;
+      for(i=1;i<n;i++)if(Math.abs(snapAt(i)-x)<Math.abs(snapAt(best)-x))best=i;
+      /* a flick (faster than about 0.35px per ms) carries on to the next card in that direction */
+      if(v<-.35&&snapAt(best)<=x+1&&best<n-1)best++;
+      else if(v>.35&&snapAt(best)>=x-1&&best>0)best--;
+      var max=rail.scrollWidth-rail.clientWidth,to=Math.max(0,Math.min(max,snapAt(best)));
+      rail.scrollTo({left:to,behavior:rm&&rm.matches?'auto':'smooth'});
+      /* browsers without scrollend: put snapping back once the glide has had time to finish */
+      endT=setTimeout(function(){if(!down)free(false);},700);}
+    window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
+    rail.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);
+    rail.addEventListener('dragstart',function(e){e.preventDefault();});
   });
-
-
 })();
 
 /* v19: story dots instead of a scrollbar */
@@ -618,8 +676,16 @@ window.__ORIGINS={"IN": {"name": "India", "dial": "+91"}, "MAA": {"name": "Chenn
   rail.addEventListener('scroll',function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(sync);},{passive:true});
   dots.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=[].indexOf.call(dots.children,b);rail.scrollTo({left:i*step(),behavior:'smooth'});});
   addEventListener('resize',function(){if(!built)return;clearTimeout(build.t);build.t=setTimeout(build,150);});
-  /* measured only as the stories come near: measuring at load forced a layout of a section the browser would otherwise skip */
-  var built=false;function first(){if(built)return;built=true;build();}
+  /* measured once the section is rendered: measuring at load forced a layout of a section the browser would otherwise skip.
+     That happens in a quiet moment after load (sg-landing.js adds .cv-on there), not as the visitor scrolls near: the dots
+     add a row to the section, and growing that late made sg-fit refit (lay out) the section in the middle of a scroll.
+     Web fonts that arrive afterwards can change the cards' widths, so the dots are counted once more when they are in. */
+  var built=false;function first(){if(built)return;built=true;build();
+    if(document.fonts&&document.fonts.status!=='loaded')document.fonts.ready.then(build);}
+  var vSec=rail.closest('section');
+  if(vSec&&window.MutationObserver){if(vSec.classList.contains('cv-on'))(window.requestIdleCallback||setTimeout)(first);
+    else{var vmo=new MutationObserver(function(){if(vSec.classList.contains('cv-on')){vmo.disconnect();first();}});vmo.observe(vSec,{attributes:true,attributeFilter:['class']});}}
+  /* and still on approach, for a visitor who gets there before that quiet moment */
   if('IntersectionObserver' in window){var bio=new IntersectionObserver(function(es){if(es[0].isIntersecting){bio.disconnect();first();}},{rootMargin:'600px 0px'});bio.observe(rail);}else(window.requestIdleCallback||setTimeout)(first);})();
 /* runtime check: if this device can't hold a steady frame rate, quieten the decorative effects (lite mode).
    Frames are judged against this screen's own refresh interval (so a 30 Hz or 50 Hz screen is not "slow"), only
@@ -650,6 +716,6 @@ window.__ORIGINS={"IN": {"name": "India", "dial": "+91"}, "MAA": {"name": "Chenn
 /* Tutee AI (assets/js/sg-tutee-ai.js, 70 KB) is not needed for the first screen: it is fetched once the page has
    loaded and the browser is idle, so it never competes with the page's own start. It adds its button itself. */
 (function(){if(!document.getElementById('home')||document.querySelector('script[src*="sg-tutee-ai.js"]'))return;
-  function add(){var s=document.createElement('script');s.src='assets/js/sg-tutee-ai.js?v=18';s.async=true;document.body.appendChild(s);}
+  function add(){var s=document.createElement('script');s.src='assets/js/sg-tutee-ai.js?v=19';s.async=true;document.body.appendChild(s);}
   function go(){(window.requestIdleCallback||function(f){setTimeout(f,1200);})(add,{timeout:3000});}
   if(document.readyState==='complete')go();else addEventListener('load',go);})();

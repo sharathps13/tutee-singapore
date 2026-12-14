@@ -11,8 +11,12 @@
      bar and its progress line slide away while the page scrolls down and come back as soon as it scrolls up, a nav
      link gets keyboard focus, or the page is back near the top (html.tc-autonav, html.nav-away). Sections then fit
      the whole window, and in-page links land 12px from the top (tcNavOffset(), used by sg-landing.js).
-   - Phones and portrait tablets are left as they are: there the sections read down the page.
-   Sizes and spacing for these screens are in sg-sections.css ("One section, one screen" and the blocks after it). */
+   - Phones and tablets (1000px wide and down) are fitted the same way, so each section fits the screen there too:
+     the bar slides away while the page scrolls down (as on short windows), a phone's bottom bar is kept clear, and
+     the zoom never goes below MIN_SMALL. The enquiry form is not scaled below 1001px: its fields must keep their
+     16px text, or phones zoom the page in when one is tapped.
+   Sizes and spacing for these screens are in sg-sections.css ("One section, one screen", "Phones: one section, one
+   screen" and the blocks after them). */
 (function(){
   'use strict';
   var root=document.documentElement;
@@ -22,8 +26,9 @@
   if(!window.matchMedia)return;
 
   /* ---- the navigation bar on short windows ---- */
-  var shortMq=matchMedia('(min-width: 1001px) and (max-height: 760px)');
-  var away=false,lastY=window.scrollY||0,lockUntil=0;
+  var shortMq=matchMedia('(min-width: 1001px) and (max-height: 760px), (max-width: 1000px)');
+  /* lastY starts at 0: reading the scroll position here would force a layout while the page is still loading */
+  var away=false,lastY=0,lockUntil=0;
   function auto(){return root.classList.contains('tc-autonav');}
   function setAway(v){if(v===away)return;away=v;root.classList.toggle('nav-away',v);}
   function navBusy(){return !!nav&&(nav.classList.contains('open')||nav.contains(document.activeElement));}
@@ -49,11 +54,14 @@
 
   /* ---- sections that fit the screen ---- */
   if(!window.CSS||!CSS.supports||!CSS.supports('zoom','0.9'))return;
-  var mq=matchMedia('(min-width: 1001px)'),MIN=0.78;
+  var mq=matchMedia('all'),wide=matchMedia('(min-width: 1001px)'),phone=matchMedia('(max-width: 640px)'),MIN_WIDE=0.78,MIN_SMALL=0.8,MIN=MIN_WIDE;
+  var mbar=document.getElementById('mBar');
   var secs=[].slice.call(document.querySelectorAll('main > section:not(#home)'));
   /* the screen height a section has: under the navigation bar, with the same 12px margin in-page links land on
      (the whole window, less 12px above and below, while the bar steps aside on a short window) */
   function room(){
+    /* a phone's bottom bar covers the foot of the screen once the page is past the first screen */
+    if(phone.matches&&mbar)return window.innerHeight-(mbar.offsetHeight||76)-24;
     if(auto())return window.innerHeight-24;
     var b=nav?nav.getBoundingClientRect().bottom:80;b=Math.max(56,Math.min(b,120));return window.innerHeight-b-12;
   }
@@ -61,7 +69,8 @@
   function setZ(s,w,z){if(z>=0.999){w.style.zoom='';s.removeAttribute('data-fit');}else{w.style.zoom=z.toFixed(3);s.setAttribute('data-fit',z.toFixed(3));}}
   function fit(s){
     var w=wrapOf(s);if(!w)return;
-    if(!mq.matches||!s.classList.contains('cv-on')||!s.getClientRects().length){setZ(s,w,1);return;}
+    if(!mq.matches||!s.classList.contains('cv-on')||!s.getClientRects().length||(!wide.matches&&s.id==='enquire')){setZ(s,w,1);return;}
+    MIN=wide.matches?MIN_WIDE:MIN_SMALL;
     var cs=getComputedStyle(s),pad=(parseFloat(cs.paddingTop)||0)+(parseFloat(cs.paddingBottom)||0),r=room();
     /* every measurement is a layout of the whole section, and this often runs while the page is scrolling, so it
        takes as few as it can: the height at the current zoom gives the height at full size (content scales with the
@@ -79,8 +88,16 @@
     if(next-z>=0.012){setZ(s,w,next);if(s.offsetHeight>r)setZ(s,w,z);}
   }
   function fitRec(s){fit(s);s.__fitH=s.offsetHeight;}
-  function fitAll(){syncAuto();root.classList.toggle('tc-fit',mq.matches);secs.forEach(fitRec);}
+  /* every section again (load, web fonts, resize): one section per task, the ones on screen first, so a refit never
+     holds the page for all of them at once (each fit is a layout of its section, two or three when it rescales) */
+  var fq=[],fT=0;
+  function fitAll(){syncAuto();root.classList.toggle('tc-fit',mq.matches);
+    var on=secs.filter(function(s){return !s.classList.contains('offscreen');});
+    fq=on.concat(secs.filter(function(s){return on.indexOf(s)<0;}));if(!fT)fT=setTimeout(fitNext,0);}
+  function fitNext(){fT=0;var t0=performance.now();while(fq.length){fitRec(fq.shift());if(performance.now()-t0>8)break;}
+    if(fq.length)fT=setTimeout(fitNext,0);}
   root.classList.toggle('tc-fit',mq.matches);
+  if(wide.addEventListener)wide.addEventListener('change',fitAll);
   /* fit each section when it is laid out */
   if(window.MutationObserver){var mo=new MutationObserver(function(list){list.forEach(function(m){var s=m.target;if(s.classList.contains('cv-on')&&!s.__fitted){s.__fitted=true;fitRec(s);}});});
     secs.forEach(function(s){mo.observe(s,{attributes:true,attributeFilter:['class']});if(s.classList.contains('cv-on')){s.__fitted=true;fitRec(s);}});}

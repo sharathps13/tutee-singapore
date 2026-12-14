@@ -38,11 +38,22 @@ html[data-mode="dark"] .wh{--wh-bg:#04090D}
 @media (max-width:600px),(max-width:1000px) and (max-resolution:1.49dppx){
   .wh-day{background-image:url(../img/hero/hero-day-1280.webp)}
   .wh-night{background-image:url(../img/hero/hero-night-1280.webp)}
-}html:not([data-mode="dark"]) .wh-night,html[data-mode="dark"] .wh-day{display:none}
+}
+/* phones up to 430px wide at 2x or less draw the photo at most 860 device pixels wide (the 860 files are the 1920
+   ones scaled down, same quality as the 1280s): about a third less to download on the first screen. The same three
+   sizes and queries are in the preload links in index.html and in sg-theme.js */
+@media (max-width:430px) and (max-resolution:2dppx){
+  .wh-day{background-image:url(../img/hero/hero-day-860.webp)}
+  .wh-night{background-image:url(../img/hero/hero-night-860.webp)}
+}
+html:not([data-mode="dark"]) .wh-night,html[data-mode="dark"] .wh-day{display:none}
 /* the theme toggle: the old photo stays on top until the new one has loaded, then fades away */
 .wh-photo.holding{display:block!important;z-index:1}
 .wh-photo.leaving{display:block!important;z-index:1;animation:whOut .9s ease-out forwards}
-@keyframes whIn{from{opacity:0}to{opacity:1}}
+/* the hero's fades start at 0.1% opacity, not 0: it looks the same (it rounds to fully clear on screen), but Chrome
+   ignores anything painted at exactly 0 when it times the page's largest paint, so the photo and the headline would
+   only count once something else repainted them (the video, seconds later) */
+@keyframes whIn{from{opacity:.001}to{opacity:1}}
 @keyframes whOut{from{opacity:1}to{opacity:0}}
 @keyframes whSettle{from{transform:scale(1.06)}to{transform:scale(1)}}
 
@@ -81,7 +92,7 @@ html[data-mode="dark"] .wh-motes i{background:radial-gradient(circle,rgba(255,21
 .wh-copy > *{animation:whRise .9s var(--wh-ease) both}
 .wh-copy > :nth-child(2){animation-delay:.08s}.wh-copy > :nth-child(3){animation-delay:.16s}.wh-copy > :nth-child(4){animation-delay:.24s}
 .wh-copy > :nth-child(5){animation-delay:.32s}.wh-copy > :nth-child(6){animation-delay:.4s}.wh-copy > :nth-child(7){animation-delay:.48s}
-@keyframes whRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes whRise{from{opacity:.001;transform:translateY(18px)}to{opacity:1;transform:none}}
 .wh-live{display:inline-flex;align-items:center;gap:10px;margin:0 0 14px;padding:8px 15px 8px 12px;border-radius:999px;font:600 13.5px/1.2 var(--body);
   color:var(--wh-ink);background:var(--wh-chip);border:1px solid var(--wh-line);box-shadow:0 10px 24px -16px var(--wh-shadow)}
 .wh-pulse{position:relative;width:9px;height:9px;border-radius:50%;background:#1FB46A;flex:none}

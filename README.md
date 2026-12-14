@@ -290,21 +290,66 @@ TOEFL / PTE requirements.
 - `grep -o '\*\*' index.html | wc -l` is 0 — no markdown leaked into a text node.
 - `check_twins.py singapore` is 40, all reviewed as genuinely country-neutral.
 
-## Placeholder testimonials
+## Reviews section (`#stories`)
 
-The student testimonials on this page are illustrative placeholders written during
-development, not real reviews. They carry an "Illustrative examples" label and the
-`data-placeholder-content` attribute (on the section and on the menu links to it).
-`assets/js/placeholders.js` hides everything with that attribute on the live
-`*tutee.netlify.app` host, so the placeholders show only on localhost and deploy previews.
+The reviews section shows excerpts from Tutee Connect's public Google reviews
+(Google Maps listing, Chennai office: https://maps.google.com/?cid=12091049584855982803),
+highest rated first. It replaced the illustrative placeholder testimonials in December 2026,
+so it no longer carries `data-placeholder-content` and shows on the live site.
 
-To publish genuine testimonials:
+- Excerpts are verbatim (only cut, marked with "…"); names are shortened to first name and initial.
+- None of the reviews collected in December 2026 mention Singapore. Swap in Singapore
+  students' reviews as they arrive on Google.
+- The score in the heading ("4.8 out of 5 from 95 reviews", December 2026) and the same
+  figures in the chat assistant's answer (`assets/js/sg-tutee-ai.js`, review questions) are
+  typed in by hand: update both when the Google score changes.
+- Best practice is still to ask each reviewer before featuring their words on the page.
+- Do not add `Review` or `AggregateRating` structured data for these reviews (Google treats
+  reviews a business shows about itself as self-serving).
 
-1. Get each student's written permission to publish their words, first name, course and year.
-2. Replace the placeholder cards with those quotes. Do not edit what a student wrote.
-3. Delete the `.tc-illustrative` label and remove `data-placeholder-content` from the
-   section and its menu links.
-4. Do not add `Review` or `AggregateRating` structured data for your own testimonials.
+## Web fonts
+
+The four self-hosted fonts (Fraunces, Quicksand, JetBrains Mono, Source Serif 4 Display) are each served as two
+files, the way Google Fonts serves its fonts:
+
+- `assets/fonts/<name>.core.woff2` holds every character in the pages, scripts and styles, plus printable ASCII.
+  The pages preload it.
+- `assets/fonts/<name>.ext.woff2` holds the rest of the font. The browser fetches it only if some text needs one of
+  those characters, such as a news headline with curly double quotes or a name typed with an accent.
+
+The `unicode-range` of each `@font-face` rule (in `assets/css/sg-fonts.css`, plus Source Serif Display at the top
+of `assets/css/sg-landing.css`) tells the browser which file covers which characters. The glyphs, metrics, axes and
+features are the original font's own. Side by side with the full fonts, the page's whole text measures identically
+at every weight. Together, the four files the page loads are 107 KB, down from 154 KB.
+
+The full fonts stay in `assets/fonts/` as the source for the split. After adding text with a character the core
+files lack (the build prints the lists), run `python _source/fonts/split_fonts.py`, paste the printed ranges into
+the CSS, and give the font files new names or a `?v=` in every `url()` and preload link. Fonts are cached as
+immutable for a year (`netlify.toml`), so a returning visitor would otherwise keep the old core file.
+
+## Loading order (Lighthouse and slow connections)
+
+- The hero photo is preloaded from the HTML head (`index.html`, and `sg-theme.js` for night mode) at the size that
+  matches the screen: 860 px wide on phones, 1280 or 1920 elsewhere. The media queries in the preloads, in
+  `sg-theme.js` and in `sg-hero-welcome.css` must stay in step, or a phone downloads two photos.
+- The hero video starts only after the page has loaded and the browser is idle, so the first photo is what gets
+  painted first.
+- Photos below the first screen (the Why Singapore skyline and the first service photo) start loading only after
+  the first frame is painted (`afterPaint` in `sg-landing.js`), so they never share a slow connection with the hero.
+- Lighthouse in a local test needs HTTP/2 to be representative: Netlify serves HTTP/2, and over HTTP/1.1
+  Lighthouse's simulation queues the hero photo behind the stylesheets and scores mobile a few points lower.
+
+## Scrolling
+
+- Sections are rendered one by one in quiet moments after load (`.cv-on` in `sg-landing.js`), and `sg-fit.js` fits
+  each one as it is rendered. Anything that changes a section's height later makes `sg-fit.js` lay it out again, and
+  if that happens while the visitor scrolls, a frame is dropped. So build any late content when the section is
+  rendered, not as it scrolls into view (the review dots in `#stories` do this).
+- On a first visit, Chrome compiles GPU shaders for each new kind of gradient, mask and shadow as it first paints
+  it, which can hold a frame for a few hundred milliseconds on integrated graphics. It happens once per browser:
+  in testing on an AMD Vega 8 laptop, the second visit's GPU paint time was about a tenth of the first. Test
+  scrolling with a browser profile that has seen the page before, or a fresh profile will look much worse than
+  what returning visitors get.
 
 ## Analytics (off until configured)
 

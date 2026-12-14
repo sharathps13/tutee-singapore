@@ -3,7 +3,11 @@
    (assets/css/sg-hero-welcome.css; the names, sizes and media queries must match). */
 (function(){var m="light";try{var s=localStorage.getItem("tc-mode");if(s==="dark"||s==="light")m=s;}catch(e){}document.documentElement.setAttribute("data-mode",m);
   var me=document.currentScript;if(!me||!me.getAttribute("data-hero"))return;
-  var p=m==="dark"?["hero-night-","1280","1920"]:["hero-day-","1280","1920"],base=me.src.replace(/js\/sg-theme\.js.*$/,"img/hero/"+p[0]);
-  [[p[1],"(max-width: 600px), (max-width: 1000px) and (max-resolution: 1.49dppx)"],[p[2],"(min-width: 1001px), (min-width: 601px) and (min-resolution: 1.5dppx)"]].forEach(function(v){
+  /* the light photo is preloaded by link tags in index.html itself, so its download starts with the page */
+  if(m!=="dark"&&document.querySelector('link[rel="preload"][href*="hero-day-"]'))return;
+  var base=me.src.replace(/js\/sg-theme\.js.*$/,"img/hero/"+(m==="dark"?"hero-night-":"hero-day-"));
+  [["860","(max-width: 430px) and (max-resolution: 2dppx)"],
+   ["1280","(min-width: 431px) and (max-width: 600px), (max-width: 430px) and (min-resolution: 2.01dppx), (min-width: 601px) and (max-width: 1000px) and (max-resolution: 1.49dppx)"],
+   ["1920","(min-width: 1001px), (min-width: 601px) and (min-resolution: 1.5dppx)"]].forEach(function(v){
     var l=document.createElement("link");l.rel="preload";l.as="image";l.href=base+v[0]+".webp";l.media=v[1];l.setAttribute("fetchpriority","high");document.head.appendChild(l);});
 })();

@@ -18,9 +18,7 @@
     costs:function(){var H=[38,52,46,64,58,76,70,88,100];
       return '<div class="fx-bars">'+H.map(function(h,i){return '<i style="--h:'+h+'%;--i:'+i+'"></i>';}).join('')+'</div>'+
         rep(3,function(i){return '<span class="fx-coin" style="right:'+(8+i*9)+'%;top:'+(14+i*6)+'%;--i:'+i+'"></span>';});},
-    /* student stories: words of thanks rising */
-    stories:function(){var P=[[4,40],[22,8],[46,52],[70,12],[88,46]];
-      return P.map(function(p,i){return '<span class="fx-quote" style="left:'+p[0]+'%;top:'+p[1]+'%;--i:'+i+'">“</span>';}).join('');},
+    /* reviews (#stories) get no effect: its big quote marks peeked out by the heading, cards and dots and read as stray text */
     /* institutions page: the ranking sits on the same campus map; the full list is a search, so a lens drifts over it */
     ranked:function(){return FX.universities();},
     others:function(){return rep(3,function(i){return '<span class="fx-lens" style="--i:'+i+'"></span>';});},

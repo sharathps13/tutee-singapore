@@ -1,17 +1,8 @@
-/* Phones (assets/css/sg-mobile.css): the student stories read down the page, three first and the rest behind a
-   "More stories" button; and while the enquiry pass is on screen the bottom bar steps aside, so the whole pass shows. */
+/* Phones (assets/css/sg-mobile.css): the student stories are a sideways rail you swipe, as on larger screens (the
+   rail, its dots and mouse dragging are in sg-landing.js); and while the enquiry pass is on screen the bottom bar
+   steps aside, so the whole pass shows. */
 (function(){
   var mq=window.matchMedia&&matchMedia('(max-width: 640px)');if(!mq)return;
-  var rail=document.getElementById('vRail');
-  if(rail&&rail.children.length>2){
-    var wrap=document.createElement('div');wrap.className='v-more';
-    var b=document.createElement('button');b.type='button';b.textContent='More stories ('+(rail.children.length-2)+')';
-    b.setAttribute('aria-controls','vRail');b.setAttribute('aria-expanded','false');
-    b.addEventListener('click',function(){rail.classList.add('all');b.setAttribute('aria-expanded','true');wrap.hidden=true;
-      var f=rail.children[2];if(f){f.setAttribute('tabindex','-1');try{f.focus({preventScroll:true});}catch(e){}}});
-    wrap.appendChild(b);rail.parentNode.insertBefore(wrap,rail.nextSibling);
-    var sync=function(){wrap.style.display=mq.matches?'':'none';};sync();if(mq.addEventListener)mq.addEventListener('change',sync);
-  }
   /* funding: each way to pay opens on a tap; the Tuition Grant is open to begin with */
   var funds=Array.prototype.slice.call(document.querySelectorAll('.fund-grid .fund'));
   funds.forEach(function(f,i){var h=f.querySelector('h3');if(!h)return;if(i===0)f.classList.add('open');

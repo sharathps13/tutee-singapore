@@ -66,15 +66,21 @@
   function isWarm(el){var p=ready[urlOf(el)];return !!(p&&p.img&&(p.img.__ok||p.img.complete&&p.img.naturalWidth));}
   function start(){loaded=true;play(ensureVideo(panel(modeNow())));warm(panel(modeNow()));
     var other=panel(modeNow()==='dark'?'light':'dark');if(other&&!lean)(window.requestIdleCallback||setTimeout)(function(){warm(other);},{timeout:4000});}
-  if(loaded)setTimeout(start,0);else addEventListener('load',function(){setTimeout(start,150);});
+  /* it starts in the first quiet moment a second after load, not at load itself: setting up a video player waits on the
+     graphics process, which is still busy drawing the page for the first time then (a 100-400 ms stall on a cold start) */
+  function startIdle(){(window.requestIdleCallback||function(f){setTimeout(f,300);})(start,{timeout:2000});}
+  if(loaded)setTimeout(startIdle,1000);else addEventListener('load',function(){setTimeout(startIdle,1000);});
   if('IntersectionObserver' in window)new IntersectionObserver(function(es){visible=es[0].isIntersecting;sync();},{threshold:0}).observe(sec);
   document.addEventListener('visibilitychange',sync);
   /* the observer above can report late on a busy phone (its callbacks wait for a quiet moment), and a 1080p video kept
      decoding through the first screens of a scroll. So the scroll itself also pauses it, as soon as the hero has mostly
      gone; its height is measured only at load and on resize, never during a scroll */
   var heroH=0;function measureHero(){heroH=sec.offsetHeight;}
-  if(loaded)measureHero();else addEventListener('load',measureHero);
-  var rzT=0;addEventListener('resize',function(){clearTimeout(rzT);rzT=setTimeout(measureHero,200);},{passive:true});
+  /* the height comes from a ResizeObserver, delivered after the browser's own layout, so reading it forces none (it
+     used to be read at load, which laid out the page then); without one, it is read at load and after a resize */
+  if(window.ResizeObserver)new ResizeObserver(function(es){var e=es[es.length-1],b=e.borderBoxSize&&e.borderBoxSize[0];heroH=b?b.blockSize:sec.offsetHeight;}).observe(sec);
+  else{if(loaded)measureHero();else addEventListener('load',measureHero);
+    var rzT=0;addEventListener('resize',function(){clearTimeout(rzT);rzT=setTimeout(measureHero,200);},{passive:true});}
   addEventListener('scroll',function(){if(!heroH)return;var past=(window.scrollY||0)>heroH*.85;
     if(past&&visible){visible=false;sync();}else if(!past&&!visible&&(window.scrollY||0)<heroH*.8){visible=true;sync();}},{passive:true});
 
@@ -115,7 +121,7 @@
     $$('.wh-pick button').forEach(function(x){x.setAttribute('aria-pressed','false');});
     if(on)b.setAttribute('aria-pressed','true');
     var lv=on?b.getAttribute('data-level'):'';
-    if(goTxt)goTxt.textContent=on?LABEL[lv]:'Start my journey';
+    if(goTxt)goTxt.textContent=on?LABEL[lv]:'Get my free roadmap';
     if(cls){if(on)cls.dataset.set='1';else delete cls.dataset.set;setText(cls,on?b.getAttribute('data-short'):'Your choice');passLabel();}
     var sel=document.getElementById('f-level');
     /* not bubbling: the form's own listeners update, but analytics.js does not count a chip tap as starting the form */

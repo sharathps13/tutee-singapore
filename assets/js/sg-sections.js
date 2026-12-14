@@ -2,7 +2,7 @@
    The Phase 13 admissions rows (#admissions) were removed with that block, so this file now only runs the first-screen
    helpers below. */
 /* Final visual QA (Phase 10): the first screen (styles at the end of sg-sections.css).
-   - Phones and tablets: the hero photo pushes "Start my journey" below the fold. While the hero is on screen but that
+   - Phones and tablets: the hero photo pushes the main hero button below the fold. While the hero is on screen but that
      button is not, html.sx-cta-far shows the bottom bar (phones) or the floating dock (tablets). sg-landing.js still
      shows them after the hero, as before.
    - Every width: the Tutee AI launcher (fixed, bottom left) steps aside (html.sx-tai-aside) while it would sit on the
@@ -30,4 +30,20 @@
   addEventListener('resize',queue);
   /* sg-tutee-ai.js adds its button after the page has loaded */
   addEventListener('load',function(){setTimeout(queue,400);setTimeout(queue,2000);});
+})();
+
+/* Phones: the Employment Pass note under Your pathway shows its first three lines with a "Read more" button, so the
+   section fits one screen (styles: "Phones: one section, one screen" in sg-sections.css). The whole note stays in the
+   page for screen readers and search; on wider screens the button is hidden and the note is shown in full. */
+(function(){
+  'use strict';
+  var note=document.querySelector('#pathway .ep-note'),txt=note&&note.querySelector('span');
+  if(!txt)return;
+  var b=document.createElement('button');
+  b.type='button';b.className='ep-more';b.setAttribute('aria-expanded','false');b.textContent='Read more';
+  note.appendChild(b);
+  b.addEventListener('click',function(){
+    var open=note.classList.toggle('ep-open');
+    b.setAttribute('aria-expanded',open?'true':'false');b.textContent=open?'Show less':'Read more';
+  });
 })();

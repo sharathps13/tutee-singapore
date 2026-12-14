@@ -57,15 +57,15 @@
   .svc-tab b{display:block;font-size:12.5px!important;line-height:1.25!important;white-space:normal!important;overflow-wrap:anywhere}
   .svc-tab small,.svc-tab .chev{display:none!important}
 
-  /* Student stories: read down the page; three first, the rest behind a button (sg-mobile.js) */
-  #vRail{display:grid!important;grid-auto-flow:row!important;grid-auto-columns:auto!important;grid-template-columns:minmax(0,1fr)!important;
-    overflow:visible!important;scroll-snap-type:none!important;gap:12px!important;padding:0!important}
-  #vRail > *{scroll-snap-align:none}
-  #vRail:not(.all) > :nth-child(n+3){display:none}
-  #stories .rail-ctrl,#vDots{display:none!important}
+  /* Student stories: one card at a time in a sideways rail that you swipe or drag. It runs to the screen's edges so
+     the next card peeks in from the right; each card stops at the text edge, and the dots under it show where you are */
+  #vRail{grid-auto-flow:column!important;grid-template-columns:none!important;grid-auto-columns:86%!important;gap:12px!important;
+    overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory!important;overscroll-behavior-x:contain;
+    margin-inline:-16px!important;padding:4px 16px 10px!important;scroll-padding-inline:16px}
+  #vRail > *{scroll-snap-align:start;scroll-snap-stop:always}
+  #stories .rail-ctrl{display:none!important}
+  #vDots{margin-top:8px}
   .v-card{padding:20px!important}
-  .v-more{display:flex;justify-content:center;margin-top:16px}
-  .v-more button{min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 15px/1 var(--body);cursor:pointer}
 
   /* ---- the enquiry pass: compact enough to see whole on one screen ---- */
   .pass-head{padding:12px 16px!important;gap:10px!important}
@@ -404,8 +404,8 @@
   .anim #pathway.sec-in:not(.sec-done) .pw-rights li:nth-child(1){animation-delay:.6s}.anim #pathway.sec-in:not(.sec-done) .pw-rights li:nth-child(2){animation-delay:.68s}
   .anim #pathway.sec-in:not(.sec-done) .pw-rights li:nth-child(3){animation-delay:.76s}.anim #pathway.sec-in:not(.sec-done) .pw-rights li:nth-child(4){animation-delay:.84s}
   .anim #pathway.sec-in:not(.sec-done) .pw-hint{animation:kFade .5s ease-out .7s both}
-  .anim #stories:not(.sec-in) .v-more{opacity:0}
-  .anim #stories.sec-in:not(.sec-done) .v-more{animation:kFade .5s ease-out .5s both}
+  .anim #stories:not(.sec-in) #vDots{opacity:0}
+  .anim #stories.sec-in:not(.sec-done) #vDots{animation:kFade .5s ease-out .5s both}
 }
 
 /* ---- alignment fixes, every phone width ---- */

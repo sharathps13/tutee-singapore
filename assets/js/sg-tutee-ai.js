@@ -299,7 +299,7 @@
     return null;
   }
   // "Which universities do you partner with?" ("partner" is not a spouse here) and review questions
-  // (the student stories on the page are illustrative placeholders, so they are never quoted).
+  // (points to the Google reviews section and listing; never quotes or invents a review).
   function extraReply(text) {
     var s = String(text || '').toLowerCase();
     // Phase 14: questions this page cannot answer (our own numbers, how details are shared, what our services cost,
@@ -315,7 +315,7 @@
     if (/\b(partner\w*|tie.?ups?|affiliat\w*|official representatives?|collaborat\w*)\b/.test(s) && /\b(universit\w*|colleges?|institutions?|institutes?|schools?|polytechnics?|unis?|providers?)\b/.test(s) && !/\b(spouse|wife|husband|children|kids|family|visa)\b/.test(s))
       return 'Our directory lists the institutions that can host a Student\'s Pass, built from official lists (ICA\'s list and the CPE register). Being on it doesn\'t mean an institution is a Tutee Connect partner. Your counsellor can answer questions about any institution on your shortlist.';
     if (/\b(reviews?|testimonials?|ratings?|feedback|scam)\b|students say|\b(do|did) (your )?(past |former )?students (say|think)\b/.test(s))
-      return 'We\'re still collecting verified reviews from our students, and we\'ll only publish ones they\'ve agreed to share. Until then, the fastest way to judge us is a free consultation: a counsellor will tell you honestly what Singapore would take for your profile.';
+      return 'Tutee Connect is rated **4.8 out of 5 from 95 Google reviews** (December 2026). A few are in the [reviews section](#stories) of this page, from students we helped study in the UK, Canada and Germany, and you can [read them all on Google](https://maps.google.com/?cid=12091049584855982803). For what Singapore would take for your profile, a counsellor can tell you honestly on a [free call](#enquire).';
     return null;
   }
   function needsCounsellor(q) {
